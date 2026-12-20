@@ -1,0 +1,2574 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f6fa">
+<title>پنل سالن‌دار کافه</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#f4f5f9;
+  --surface:#ffffff;
+  --surface2:#f8f9fc;
+  --text:#242735;
+  --muted:#85899b;
+  --border:#eceef3;
+  --orange:#ff8a36;
+  --orange2:#ffab66;
+  --orange-light:#fff0e4;
+  --green:#20a779;
+  --green-light:#e4f7ef;
+  --blue:#5085e8;
+  --blue-light:#eaf1ff;
+  --red:#e45e65;
+  --red-light:#fff0f0;
+  --purple:#8c70d8;
+  --shadow:8px 8px 24px #dfe1e9,-8px -8px 24px #ffffff;
+  --shadow-small:4px 4px 12px #e2e4eb,-4px -4px 12px #ffffff;
+  --radius:20px;
+}
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Vazirmatn',Tahoma,sans-serif;
+  min-height:100vh;
+}
+
+button,input,select {
+  font-family:inherit;
+}
+
+button {cursor:pointer}
+
+.app {
+  max-width:1600px;
+  margin:auto;
+  padding:22px;
+}
+
+.topbar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  margin-bottom:24px;
+  flex-wrap:wrap;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:13px;
+}
+
+.brand-icon {
+  width:52px;
+  height:52px;
+  border-radius:17px;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(145deg,#ffad70,#ff7b25);
+  color:white;
+  font-size:25px;
+  box-shadow:5px 5px 14px #e4c5b1,-5px -5px 14px #fff;
+}
+
+.brand h1 {
+  font-size:19px;
+  margin:0;
+  font-weight:800;
+}
+
+.brand p {
+  color:var(--muted);
+  font-size:12px;
+  margin:3px 0 0;
+}
+
+.top-actions {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.connection {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  background:var(--surface);
+  padding:10px 14px;
+  border-radius:30px;
+  font-size:12px;
+  color:var(--muted);
+  box-shadow:var(--shadow-small);
+}
+
+.dot {
+  width:8px;
+  height:8px;
+  background:#bbb;
+  border-radius:50%;
+}
+
+.dot.online {background:var(--green)}
+.dot.offline {background:var(--red)}
+
+.btn {
+  border:0;
+  padding:11px 16px;
+  border-radius:13px;
+  font-size:12px;
+  font-weight:700;
+  transition:.2s;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+}
+
+.btn:hover {transform:translateY(-2px)}
+
+.btn-primary {
+  background:linear-gradient(135deg,#ffa45e,#ff812b);
+  color:white;
+  box-shadow:0 5px 14px #ffb47c66;
+}
+
+.btn-soft {
+  background:var(--surface);
+  color:var(--text);
+  box-shadow:var(--shadow-small);
+}
+
+.btn-green {
+  background:var(--green-light);
+  color:var(--green);
+}
+
+.btn-red {
+  background:var(--red-light);
+  color:var(--red);
+}
+
+.btn-blue {
+  background:var(--blue-light);
+  color:var(--blue);
+}
+
+.btn:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+  transform:none;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:16px;
+  margin-bottom:23px;
+}
+
+.stat {
+  background:var(--surface);
+  padding:19px;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  display:flex;
+  align-items:center;
+  gap:15px;
+  min-width:0;
+}
+
+.stat-icon {
+  width:47px;
+  height:47px;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  border-radius:15px;
+  font-size:21px;
+}
+
+.stat:nth-child(1) .stat-icon {background:var(--orange-light)}
+.stat:nth-child(2) .stat-icon {background:var(--blue-light)}
+.stat:nth-child(3) .stat-icon {background:var(--green-light)}
+.stat:nth-child(4) .stat-icon {background:#f0eaff}
+
+.stat-label {
+  color:var(--muted);
+  font-size:11px;
+  margin-bottom:4px;
+}
+
+.stat-value {
+  font-size:23px;
+  font-weight:800;
+  line-height:1.3;
+}
+
+.toolbar {
+  background:var(--surface);
+  padding:15px;
+  border-radius:18px;
+  box-shadow:var(--shadow-small);
+  display:flex;
+  gap:10px;
+  align-items:center;
+  flex-wrap:wrap;
+  margin-bottom:19px;
+}
+
+.search-wrap {
+  flex:1;
+  min-width:190px;
+  position:relative;
+}
+
+.search-wrap input {
+  width:100%;
+  border:1px solid var(--border);
+  background:var(--surface2);
+  padding:12px 40px 12px 13px;
+  border-radius:12px;
+  outline:none;
+  font-size:12px;
+  color:var(--text);
+}
+
+.search-wrap input:focus {
+  border-color:var(--orange);
+}
+
+.search-icon {
+  position:absolute;
+  right:14px;
+  top:10px;
+  color:var(--muted);
+}
+
+.select {
+  border:1px solid var(--border);
+  background:var(--surface2);
+  padding:12px 14px;
+  border-radius:12px;
+  color:var(--text);
+  outline:none;
+  font-size:12px;
+  min-width:145px;
+}
+
+.section-head {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin:20px 2px 14px;
+  gap:10px;
+}
+
+.section-head h2 {
+  font-size:16px;
+  margin:0;
+  font-weight:800;
+}
+
+.section-head span {
+  font-size:11px;
+  color:var(--muted);
+}
+
+.orders-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:17px;
+}
+
+.order-card {
+  background:var(--surface);
+  border-radius:20px;
+  padding:18px;
+  box-shadow:var(--shadow-small);
+  border:1px solid transparent;
+  transition:.2s;
+  min-width:0;
+  overflow:hidden;
+}
+
+.order-card:hover {
+  border-color:#ffd2b0;
+  transform:translateY(-2px);
+}
+
+.order-card.new-order {
+  border-right:4px solid var(--orange);
+}
+
+.order-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:10px;
+  margin-bottom:15px;
+}
+
+.order-code {
+  font-size:13px;
+  font-weight:800;
+}
+
+.order-time {
+  font-size:10px;
+  color:var(--muted);
+  margin-top:5px;
+}
+
+.table-number {
+  min-width:65px;
+  padding:9px 12px;
+  border-radius:13px;
+  background:var(--orange-light);
+  color:#d96d20;
+  text-align:center;
+  font-size:12px;
+  font-weight:800;
+}
+
+.status {
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  border-radius:20px;
+  padding:6px 10px;
+  font-size:10px;
+  font-weight:700;
+  white-space:nowrap;
+}
+
+.status-new {background:#fff0e4;color:#dc7629}
+.status-wait {background:#fff7dc;color:#b18a1c}
+.status-preparing {background:#eaf1ff;color:#4e7ed6}
+.status-ready {background:#e3f7ed;color:#189b69}
+.status-delivered {background:#f0eaff;color:#8869d0}
+.status-payment {background:#fff0f0;color:#d35e65}
+.status-done {background:#eaf5f0;color:#588d73}
+.status-cancelled {background:#f1f1f3;color:#85858c}
+
+.customer-line {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:11px 0;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  margin-bottom:12px;
+}
+
+.customer-name {
+  font-size:12px;
+  font-weight:700;
+}
+
+.customer-phone {
+  color:var(--muted);
+  font-size:10px;
+  direction:ltr;
+}
+
+.items {
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+  margin-bottom:13px;
+}
+
+.item {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:10px;
+  font-size:12px;
+}
+
+.item-name {
+  font-weight:600;
+  line-height:1.8;
+}
+
+.item-qty {
+  color:var(--muted);
+  font-size:10px;
+  margin-right:5px;
+}
+
+.item-price {
+  white-space:nowrap;
+  color:var(--muted);
+  font-size:11px;
+}
+
+.item-options {
+  color:var(--muted);
+  font-size:10px;
+  margin-top:2px;
+}
+
+.order-note {
+  background:#fff8f1;
+  border-radius:10px;
+  padding:10px;
+  font-size:11px;
+  color:#9a693d;
+  margin:10px 0;
+  line-height:1.8;
+}
+
+.order-bottom {
+  border-top:1px solid var(--border);
+  padding-top:13px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.total-label {
+  font-size:10px;
+  color:var(--muted);
+}
+
+.total-price {
+  font-size:17px;
+  font-weight:800;
+  margin-top:3px;
+}
+
+.currency {
+  font-size:10px;
+  color:var(--muted);
+  font-weight:500;
+}
+
+.order-actions {
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+}
+
+.order-actions .btn {
+  padding:9px 12px;
+  font-size:10px;
+}
+
+.empty {
+  background:var(--surface);
+  padding:55px 20px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:var(--shadow-small);
+  grid-column:1/-1;
+}
+
+.empty-icon {
+  font-size:35px;
+  margin-bottom:10px;
+}
+
+.empty h3 {
+  font-size:15px;
+  margin:0 0 6px;
+}
+
+.empty p {
+  color:var(--muted);
+  font-size:11px;
+  margin:0;
+}
+
+.loading {
+  text-align:center;
+  padding:50px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.spinner {
+  width:25px;
+  height:25px;
+  border:3px solid #eee;
+  border-top-color:var(--orange);
+  border-radius:50%;
+  animation:spin .8s linear infinite;
+  margin:0 auto 12px;
+}
+
+@keyframes spin {to{transform:rotate(360deg)}}
+
+.toast-container {
+  position:fixed;
+  left:20px;
+  bottom:20px;
+  z-index:1000;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.toast {
+  background:#292c38;
+  color:white;
+  padding:13px 17px;
+  border-radius:13px;
+  box-shadow:0 8px 25px #0002;
+  font-size:12px;
+  animation:toastIn .25s ease;
+  max-width:320px;
+}
+
+.toast.error {background:#c84e55}
+.toast.success {background:#188b67}
+
+@keyframes toastIn {
+  from {opacity:0;transform:translateY(10px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+.modal-backdrop {
+  position:fixed;
+  inset:0;
+  background:#17192388;
+  z-index:500;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+}
+
+.modal-backdrop.show {display:flex}
+
+.modal {
+  background:var(--surface);
+  border-radius:22px;
+  width:100%;
+  max-width:420px;
+  padding:22px;
+  box-shadow:0 20px 70px #0003;
+  animation:modalIn .2s ease;
+}
+
+@keyframes modalIn {
+  from {opacity:0;transform:scale(.97)}
+  to {opacity:1;transform:scale(1)}
+}
+
+.modal-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:18px;
+}
+
+.modal-head h3 {
+  margin:0;
+  font-size:16px;
+}
+
+.close-btn {
+  border:0;
+  background:var(--surface2);
+  width:32px;
+  height:32px;
+  border-radius:10px;
+  font-size:18px;
+  color:var(--muted);
+}
+
+.field {
+  margin-bottom:14px;
+}
+
+.field label {
+  display:block;
+  font-size:11px;
+  color:var(--muted);
+  margin-bottom:7px;
+}
+
+.field input {
+  width:100%;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:12px;
+  outline:none;
+  background:var(--surface2);
+  font-size:12px;
+  color:var(--text);
+}
+
+.field input:focus {border-color:var(--orange)}
+
+.modal-note {
+  background:var(--green-light);
+  color:#288965;
+  padding:10px;
+  border-radius:10px;
+  font-size:10px;
+  line-height:1.8;
+  margin-bottom:15px;
+}
+
+.modal-actions {
+  display:flex;
+  gap:9px;
+}
+
+.modal-actions button {flex:1}
+
+.footer {
+  text-align:center;
+  color:#a0a3b0;
+  font-size:10px;
+  padding:25px 0 10px;
+}
+
+/* ===== RECEIPT SETTINGS ===== */
+.modal {max-height:94vh;overflow:auto}
+.modal.wide {max-width:880px}
+
+.settings-grid {
+  display:grid;
+  grid-template-columns:1fr 360px;
+  gap:20px;
+  margin-bottom:16px;
+}
+
+.settings-form {
+  max-height:62vh;
+  overflow:auto;
+  padding-left:8px;
+}
+
+.field select,
+.field textarea {
+  width:100%;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:12px;
+  outline:none;
+  background:var(--surface2);
+  font-size:12px;
+  color:var(--text);
+}
+
+.field textarea {resize:vertical;min-height:58px}
+
+.field select:focus,
+.field textarea:focus {border-color:var(--orange)}
+
+.field-row {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.logo-box {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.logo-thumb {
+  width:68px;
+  height:68px;
+  flex-shrink:0;
+  border-radius:14px;
+  border:1px dashed #d5d8e2;
+  background:var(--surface2);
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  font-size:10px;
+  color:var(--muted);
+  text-align:center;
+}
+
+.logo-thumb img {
+  max-width:100%;
+  max-height:100%;
+  filter:grayscale(1) contrast(1.4);
+}
+
+.logo-buttons {
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+}
+
+.logo-buttons .btn {padding:9px 12px;font-size:11px}
+
+.check {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  font-size:12px;
+  margin-bottom:11px;
+  cursor:pointer;
+  font-weight:600;
+}
+
+.check input {
+  width:18px;
+  height:18px;
+  accent-color:var(--orange);
+  cursor:pointer;
+}
+
+.preview-pane {
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:8px;
+}
+
+.preview-pane h4 {
+  margin:2px 4px 8px;
+  font-size:11px;
+  color:var(--muted);
+  font-weight:600;
+}
+
+.preview-pane iframe {
+  width:100%;
+  height:56vh;
+  border:0;
+  border-radius:10px;
+  background:#e9eaf0;
+}
+
+@media(max-width:860px) {
+  .settings-grid {grid-template-columns:1fr}
+  .settings-form {max-height:none;padding-left:0}
+  .preview-pane iframe {height:440px}
+}
+
+@media(max-width:900px) {
+  .stats {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .orders-grid {grid-template-columns:1fr}
+}
+
+@media(max-width:560px) {
+  .app {padding:13px}
+  .topbar {align-items:flex-start}
+  .brand h1 {font-size:16px}
+  .stats {gap:9px}
+  .stat {padding:13px;gap:9px}
+  .stat-icon {width:39px;height:39px;font-size:18px}
+  .stat-value {font-size:19px}
+  .stat-label {font-size:10px}
+  .toolbar {padding:11px}
+  .search-wrap {min-width:100%}
+  .select {flex:1;min-width:0}
+  .order-card {padding:14px}
+  .order-actions {width:100%}
+  .order-actions .btn {flex:1}
+  .top-actions .btn {padding:9px 11px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">☕</div>
+      <div>
+        <h1>پنل مدیریت سالن</h1>
+        <p>مدیریت سفارش‌ها و میزهای کافه</p>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <div class="connection">
+        <span class="dot" id="connectionDot"></span>
+        <span id="connectionText">در حال اتصال...</span>
+      </div>
+
+      <button class="btn btn-soft" onclick="toggleSound()" id="soundBtn">
+        🔕 فعال‌سازی صدا
+      </button>
+
+      <button class="btn btn-soft" onclick="openReceiptSettings()">
+        🖨 تنظیمات فیش
+      </button>
+
+      <button class="btn btn-primary" onclick="manualRefresh()">
+        ↻ بروزرسانی
+      </button>
+    </div>
+  </header>
+
+
+  <section class="stats">
+    <div class="stat">
+      <div class="stat-icon">🧾</div>
+      <div>
+        <div class="stat-label">کل سفارش‌های امروز</div>
+        <div class="stat-value" id="statToday">۰</div>
+      </div>
+    </div>
+
+    <div class="stat">
+      <div class="stat-icon">🔔</div>
+      <div>
+        <div class="stat-label">سفارش‌های جدید</div>
+        <div class="stat-value" id="statNew">۰</div>
+      </div>
+    </div>
+
+    <div class="stat">
+      <div class="stat-icon">🍳</div>
+      <div>
+        <div class="stat-label">در حال آماده‌سازی</div>
+        <div class="stat-value" id="statPreparing">۰</div>
+      </div>
+    </div>
+
+    <div class="stat">
+      <div class="stat-icon">✅</div>
+      <div>
+        <div class="stat-label">آماده تحویل</div>
+        <div class="stat-value" id="statReady">۰</div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="toolbar">
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input
+        id="searchInput"
+        type="search"
+        placeholder="جستجو: میز، کد پیگیری، مشتری..."
+        oninput="renderOrders()"
+      >
+    </div>
+
+    <select class="select" id="statusFilter" onchange="renderOrders()">
+      <option value="active">سفارش‌های فعال</option>
+      <option value="all">همه سفارش‌ها</option>
+      <option value="جدید">جدید</option>
+      <option value="در انتظار">در انتظار</option>
+      <option value="در حال آماده‌سازی">در حال آماده‌سازی</option>
+      <option value="آماده تحویل">آماده تحویل</option>
+      <option value="تحویل شد">تحویل شد</option>
+      <option value="در انتظار تسویه">در انتظار تسویه</option>
+      <option value="تکمیل‌شده">تکمیل‌شده</option>
+      <option value="لغو شده">لغو شده</option>
+    </select>
+
+    <select class="select" id="sortFilter" onchange="renderOrders()">
+      <option value="newest">جدیدترین سفارش</option>
+      <option value="oldest">قدیمی‌ترین سفارش</option>
+      <option value="price">بیشترین مبلغ</option>
+    </select>
+  </section>
+
+
+  <div class="section-head">
+    <h2>سفارش‌ها</h2>
+    <span id="orderCount">۰ سفارش</span>
+  </div>
+
+  <main id="ordersContainer" class="orders-grid">
+    <div class="loading">
+      <div class="spinner"></div>
+      در حال دریافت سفارش‌ها...
+    </div>
+  </main>
+
+  <footer class="footer">
+    سامانه مدیریت سفارش کافه
+    <span id="lastSync"></span>
+  </footer>
+
+</div>
+
+
+<div class="toast-container" id="toastContainer"></div>
+
+
+<!-- CUSTOMER MODAL -->
+<div class="modal-backdrop" id="customerModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>اطلاعات مشتری</h3>
+      <button class="close-btn" onclick="closeCustomerModal()">×</button>
+    </div>
+
+    <div class="modal-note">
+      ثبت اطلاعات مشتری اختیاری است. می‌توانی فقط نام یا شماره تماس را وارد کنی.
+      بدون ثبت اطلاعات هم سفارش کاملاً قابل مدیریت است.
+    </div>
+
+    <div class="field">
+      <label>نام مشتری</label>
+      <input id="customerName" placeholder="نام مشتری">
+    </div>
+
+    <div class="field">
+      <label>شماره موبایل</label>
+      <input id="customerPhone" inputmode="numeric" placeholder="09121234567" maxlength="11">
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn btn-soft" onclick="closeCustomerModal()">انصراف</button>
+      <button class="btn btn-primary" onclick="submitCustomer()" id="saveCustomerBtn">
+        ثبت اطلاعات
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<!-- RECEIPT SETTINGS MODAL -->
+<div class="modal-backdrop" id="receiptModal">
+  <div class="modal wide">
+    <div class="modal-head">
+      <h3>🖨 تنظیمات فیش پرینت</h3>
+      <button class="close-btn" onclick="closeReceiptSettings()">×</button>
+    </div>
+
+    <div class="settings-grid">
+
+      <div class="settings-form">
+
+        <div class="field">
+          <label>نام کافه (بالای فیش)</label>
+          <input id="rsName" oninput="onReceiptFormChange()" placeholder="نام کافه">
+        </div>
+
+        <div class="field">
+          <label>زیرعنوان (اختیاری)</label>
+          <input id="rsSubtitle" oninput="onReceiptFormChange()" placeholder="مثال: کافه و رستوران">
+        </div>
+
+        <div class="field">
+          <label>لوگوی کافه</label>
+          <div class="logo-box">
+            <div class="logo-thumb" id="rsLogoThumb">بدون لوگو</div>
+            <div class="logo-buttons">
+              <button type="button" class="btn btn-soft" onclick="$('rsLogoFile').click()">انتخاب لوگو</button>
+              <button type="button" class="btn btn-red" onclick="removeReceiptLogo()">حذف</button>
+            </div>
+            <input type="file" id="rsLogoFile" accept="image/*" hidden onchange="handleLogoFile(this.files[0]); this.value=''">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label>تلفن (اختیاری)</label>
+            <input id="rsPhone" oninput="onReceiptFormChange()" placeholder="021-12345678">
+          </div>
+          <div class="field">
+            <label>عرض کاغذ</label>
+            <select id="rsPaper" onchange="onReceiptFormChange()">
+              <option value="80">۸۰ میلی‌متر (استاندارد)</option>
+              <option value="58">۵۸ میلی‌متر</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>آدرس (اختیاری)</label>
+          <textarea id="rsAddress" oninput="onReceiptFormChange()" placeholder="آدرس کافه"></textarea>
+        </div>
+
+        <div class="field">
+          <label>پیام پایین فیش</label>
+          <input id="rsFooter" oninput="onReceiptFormChange()" placeholder="از حضور شما سپاسگزاریم">
+        </div>
+
+        <div class="field">
+          <label>تعداد نسخه‌ی هر فیش</label>
+          <select id="rsCopies" onchange="onReceiptFormChange()">
+            <option value="1">۱ نسخه</option>
+            <option value="2">۲ نسخه (مشتری + کافه)</option>
+            <option value="3">۳ نسخه</option>
+          </select>
+        </div>
+
+        <label class="check">
+          <input type="checkbox" id="rsShowCustomer" onchange="onReceiptFormChange()">
+          نمایش نام و شماره مشتری روی فیش
+        </label>
+
+        <label class="check">
+          <input type="checkbox" id="rsShowBarcode" onchange="onReceiptFormChange()">
+          نمایش بارکد کد پیگیری
+        </label>
+
+        <label class="check">
+          <input type="checkbox" id="rsAutoPrint">
+          چاپ خودکار فیش با رسیدن سفارش جدید
+        </label>
+
+        <div class="modal-note">
+          برای چاپ مستقیم و بدون پنجره‌ی تأیید، چاپگر فیش را پیش‌فرض سیستم قرار بده
+          و مرورگر کروم را با گزینه <b dir="ltr">--kiosk-printing</b> اجرا کن.
+        </div>
+
+      </div>
+
+      <div class="preview-pane">
+        <h4>پیش‌نمایش فیش (نمونه)</h4>
+        <iframe id="receiptPreview" title="پیش‌نمایش فیش"></iframe>
+      </div>
+
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn btn-soft" onclick="closeReceiptSettings()">انصراف</button>
+      <button class="btn btn-blue" onclick="testPrintReceipt()">🖨 چاپ آزمایشی</button>
+      <button class="btn btn-primary" onclick="saveReceiptSettings()">ذخیره تنظیمات</button>
+    </div>
+  </div>
+</div>
+
+
+<audio id="alarmAudio" preload="auto" src="file/voice/alarm.mp3"></audio>
+
+
+<script>
+/************************************************************
+ * CONFIG
+ ************************************************************/
+
+const API_URL = 'https://script.google.com/macros/s/AKfycbzhO4u9lZJ74rCzgtcmQNWhe_8kA_dPE0BnzKLA5r8Vqd74csBQOs_sqpiazOMTIVCJ/exec';
+
+const POLL_INTERVAL = 5000;
+
+const STATUS = [
+  'جدید',
+  'در انتظار',
+  'در حال آماده‌سازی',
+  'آماده تحویل',
+  'تحویل شد',
+  'در انتظار تسویه',
+  'تکمیل‌شده',
+  'لغو شده'
+];
+
+const DONE = ['تکمیل‌شده', 'لغو شده'];
+
+let orders = new Map();
+
+let cursor = 0;
+
+let soundEnabled = false;
+
+let initialized = false;
+
+let syncing = false;
+
+let pollingTimer = null;
+
+let customerOrder = null;
+let features = { customerPanel: false };   // از سرور می‌آید (مجوز + تیک فعال‌سازی)
+
+let lastNewOrderIds = new Set();
+
+
+/************************************************************
+ * HELPERS
+ ************************************************************/
+
+const $ = id => document.getElementById(id);
+
+function faNumber(value) {
+  return Number(value || 0).toLocaleString('fa-IR');
+}
+
+function money(value) {
+  return faNumber(value) + ' تومان';
+}
+
+function escapeHTML(value) {
+  return String(value ?? '').replace(/[&<>"']/g, ch => ({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  }[ch]));
+}
+
+function toast(message, type='') {
+  const el = document.createElement('div');
+
+  el.className = 'toast ' + type;
+  el.textContent = message;
+
+  $('toastContainer').appendChild(el);
+
+  setTimeout(() => el.remove(), 3500);
+}
+
+function setConnection(ok, message) {
+  $('connectionDot').className =
+    'dot ' + (ok ? 'online' : 'offline');
+
+  $('connectionText').textContent = message;
+}
+
+function timeText(timestamp) {
+  if (!timestamp) return '';
+
+  const d = new Date(timestamp);
+
+  return d.toLocaleTimeString('fa-IR', {
+    hour:'2-digit',
+    minute:'2-digit'
+  });
+}
+
+function statusClass(status) {
+  const map = {
+    'جدید':'status-new',
+    'در انتظار':'status-wait',
+    'در حال آماده‌سازی':'status-preparing',
+    'آماده تحویل':'status-ready',
+    'تحویل شد':'status-delivered',
+    'در انتظار تسویه':'status-payment',
+    'تکمیل‌شده':'status-done',
+    'لغو شده':'status-cancelled'
+  };
+
+  return map[status] || 'status-wait';
+}
+
+function statusIcon(status) {
+  const map = {
+    'جدید':'🔔',
+    'در انتظار':'⏳',
+    'در حال آماده‌سازی':'🍳',
+    'آماده تحویل':'✅',
+    'تحویل شد':'📦',
+    'در انتظار تسویه':'💳',
+    'تکمیل‌شده':'✔️',
+    'لغو شده':'✖️'
+  };
+
+  return map[status] || '•';
+}
+
+function isActive(order) {
+  return !DONE.includes(order.st);
+}
+
+function normalizeDigits(value) {
+  return String(value || '')
+    .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+    .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+}
+
+
+/************************************************************
+ * API
+ ************************************************************/
+
+async function apiGet(params) {
+  const url = new URL(API_URL);
+
+  Object.entries(params).forEach(([k,v]) => {
+    url.searchParams.set(k, v);
+  });
+
+  const response = await fetch(url.toString(), {
+    method:'GET',
+    cache:'no-store',
+    redirect:'follow'
+  });
+
+  if (!response.ok) {
+    throw new Error('خطا در ارتباط با سرور');
+  }
+
+  const result = await response.json();
+
+  if (!result.ok) {
+    throw new Error(result.error || 'خطای نامشخص');
+  }
+
+  return result.data;
+}
+
+
+async function apiPost(payload) {
+  /*
+   * ارسال به صورت فرم برای جلوگیری از درخواست Preflight
+   */
+  const body = new URLSearchParams();
+
+  body.set('payload', JSON.stringify(payload));
+
+  const response = await fetch(API_URL, {
+    method:'POST',
+    body:body,
+    redirect:'follow'
+  });
+
+  if (!response.ok) {
+    throw new Error('خطا در ارسال اطلاعات');
+  }
+
+  const result = await response.json();
+
+  if (!result.ok) {
+    throw new Error(result.error || 'خطای نامشخص');
+  }
+
+  return result.data;
+}
+
+
+/************************************************************
+ * INITIAL LOAD
+ ************************************************************/
+
+async function initApp() {
+  try {
+    setConnection(false, 'در حال اتصال...');
+
+    const data = await apiGet({
+      action:'init'
+    });
+
+    orders.clear();
+    features = data.features || { customerPanel: false };
+
+    (data.orders || []).forEach(order => {
+      orders.set(String(order.i), order);
+    });
+
+    cursor = Number(data.row) || 1;
+
+    applyStatusRows(data.statusRows || []);
+
+    initialized = true;
+
+    setConnection(true, 'متصل');
+
+    renderAll();
+
+    $('lastSync').textContent =
+      ' | آخرین بروزرسانی: ' + timeText(Date.now());
+
+    startPolling();
+
+  } catch (err) {
+    setConnection(false, 'عدم ارتباط');
+
+    $('ordersContainer').innerHTML = `
+      <div class="empty">
+        <div class="empty-icon">⚠️</div>
+        <h3>ارتباط با سرور برقرار نشد</h3>
+        <p>${escapeHTML(err.message)}</p>
+        <br>
+        <button class="btn btn-primary" onclick="initApp()">تلاش مجدد</button>
+      </div>
+    `;
+
+    toast(err.message, 'error');
+  }
+}
+
+
+/************************************************************
+ * SYNC
+ ************************************************************/
+
+async function syncOrders() {
+  if (syncing || !initialized) return;
+
+  syncing = true;
+
+  try {
+    const data = await apiGet({
+      action:'sync',
+      row:cursor
+    });
+
+    if (data.reset) {
+      cursor = 0;
+      await initApp();
+      return;
+    }
+
+    const newOrders = data.orders || [];
+
+    let hasNew = false;
+
+    newOrders.forEach(order => {
+      const id = String(order.i);
+
+      if (!orders.has(id)) {
+        hasNew = true;
+
+        if (soundEnabled) {
+          playAlarm();
+        }
+
+        showNewOrderNotification(order);
+
+        if (receiptSettings.autoPrint) {
+          queuePrint(order);
+        }
+      }
+
+      orders.set(id, order);
+    });
+
+    cursor = Math.max(
+      cursor,
+      Number(data.row) || cursor
+    );
+
+    applyStatusRows(data.statusRows || []);
+
+    if (data.features) features = data.features;
+
+    setConnection(true, 'متصل');
+
+    $('lastSync').textContent =
+      ' | آخرین بروزرسانی: ' + timeText(Date.now());
+
+    renderAll();
+
+  } catch (err) {
+    setConnection(false, 'قطع ارتباط');
+
+  } finally {
+    syncing = false;
+  }
+}
+
+
+function applyStatusRows(rows) {
+  rows.forEach(item => {
+    const id = String(item.r);
+
+    for (const order of orders.values()) {
+      if (Number(order.r) === Number(item.r)) {
+        order.st = item.st;
+      }
+    }
+  });
+}
+
+
+function startPolling() {
+  if (pollingTimer) {
+    clearInterval(pollingTimer);
+  }
+
+  pollingTimer = setInterval(
+    syncOrders,
+    POLL_INTERVAL
+  );
+}
+
+
+async function manualRefresh() {
+  await syncOrders();
+  toast('اطلاعات بروزرسانی شد', 'success');
+}
+
+
+/************************************************************
+ * SOUND
+ ************************************************************/
+
+async function toggleSound() {
+  const audio = $('alarmAudio');
+
+  try {
+    if (!soundEnabled) {
+      audio.volume = 0.8;
+
+      /*
+       * پخش آزمایشی برای فعال شدن مجوز صدا
+       */
+      await audio.play();
+
+      soundEnabled = true;
+
+      $('soundBtn').textContent = '🔊 صدا فعال است';
+
+      toast('هشدار صوتی فعال شد', 'success');
+
+    } else {
+      soundEnabled = false;
+
+      audio.pause();
+      audio.currentTime = 0;
+
+      $('soundBtn').textContent = '🔕 فعال‌سازی صدا';
+
+      toast('هشدار صوتی غیرفعال شد');
+    }
+
+  } catch (err) {
+    toast('فایل صوتی یا مجوز پخش صدا در دسترس نیست.', 'error');
+  }
+}
+
+
+function playAlarm() {
+  const audio = $('alarmAudio');
+
+  audio.pause();
+  audio.currentTime = 0;
+
+  audio.play().catch(() => {});
+}
+
+
+/************************************************************
+ * NOTIFICATIONS
+ ************************************************************/
+
+function showNewOrderNotification(order) {
+  const table = order.m || 'نامشخص';
+
+  toast(
+    'سفارش جدید برای میز ' + table,
+    'success'
+  );
+
+  if ('Notification' in window &&
+      Notification.permission === 'granted') {
+
+    new Notification('سفارش جدید کافه', {
+      body:'میز ' + table + ' | کد: ' + (order.c || order.i),
+      icon:''
+    });
+  }
+}
+
+
+/************************************************************
+ * RENDER
+ ************************************************************/
+
+function renderAll() {
+  updateStats();
+  renderOrders();
+}
+
+
+function updateStats() {
+  const all = [...orders.values()];
+
+  const today = new Date().toLocaleDateString('en-CA', {
+    timeZone:'Asia/Tehran'
+  });
+
+  const todayOrders = all.filter(o => o.d === today);
+
+  $('statToday').textContent =
+    faNumber(todayOrders.length);
+
+  $('statNew').textContent =
+    faNumber(all.filter(o => o.st === 'جدید').length);
+
+  $('statPreparing').textContent =
+    faNumber(all.filter(o => o.st === 'در حال آماده‌سازی').length);
+
+  $('statReady').textContent =
+    faNumber(all.filter(o => o.st === 'آماده تحویل').length);
+}
+
+
+function renderOrders() {
+  const container = $('ordersContainer');
+
+  const query = $('searchInput').value.trim().toLowerCase();
+
+  const filter = $('statusFilter').value;
+
+  const sort = $('sortFilter').value;
+
+  let list = [...orders.values()];
+
+  if (filter === 'active') {
+    list = list.filter(isActive);
+
+  } else if (filter !== 'all') {
+    list = list.filter(o => o.st === filter);
+  }
+
+  if (query) {
+    list = list.filter(o => {
+      const text = [
+        o.i,
+        o.c,
+        o.m,
+        o.n,
+        o.p,
+        o.s
+      ].join(' ').toLowerCase();
+
+      return text.includes(query);
+    });
+  }
+
+  if (sort === 'newest') {
+    list.sort((a,b) => b.t - a.t);
+
+  } else if (sort === 'oldest') {
+    list.sort((a,b) => a.t - b.t);
+
+  } else if (sort === 'price') {
+    list.sort((a,b) => b.v - a.v);
+  }
+
+  $('orderCount').textContent =
+    faNumber(list.length) + ' سفارش';
+
+  if (!list.length) {
+    container.innerHTML = `
+      <div class="empty">
+        <div class="empty-icon">☕</div>
+        <h3>سفارشی پیدا نشد</h3>
+        <p>در حال حاضر سفارشی مطابق فیلتر انتخاب‌شده وجود ندارد.</p>
+      </div>
+    `;
+
+    return;
+  }
+
+  container.innerHTML = list.map(renderOrderCard).join('');
+}
+
+
+function renderOrderCard(o) {
+  const id = escapeHTML(o.i);
+
+  const lines = Array.isArray(o.l) ? o.l : [];
+
+  const itemsHTML = lines.length
+    ? lines.map(item => {
+        const options = (item.s || [])
+          .map(s => s.join(': '))
+          .join('، ');
+
+        return `
+          <div class="item">
+            <div>
+              <div class="item-name">
+                ${escapeHTML(item.n)}
+                <span class="item-qty">× ${faNumber(item.q)}</span>
+              </div>
+              ${options ? `<div class="item-options">${escapeHTML(options)}</div>` : ''}
+              ${item.x ? `<div class="item-options">${escapeHTML(item.x)}</div>` : ''}
+            </div>
+            <div class="item-price">${money(item.v)}</div>
+          </div>
+        `;
+      }).join('')
+    : `<div class="item-options">جزئیات اقلام در دسترس نیست.</div>`;
+
+  const customer = o.n
+    ? escapeHTML(o.n)
+    : 'مشتری مهمان';
+
+  const phone = o.p
+    ? escapeHTML(o.p)
+    : 'بدون شماره تماس';
+
+  const actions = actionButtons(o);
+
+  return `
+    <article class="order-card ${o.st === 'جدید' ? 'new-order' : ''}">
+
+      <div class="order-top">
+        <div>
+          <div class="order-code">
+            سفارش ${escapeHTML(o.c || o.i)}
+          </div>
+          <div class="order-time">
+            ${timeText(o.t)}
+            ${o.d ? ' | ' + escapeHTML(o.d) : ''}
+          </div>
+        </div>
+
+        <div>
+          <div class="table-number">
+            میز ${escapeHTML(o.m || '—')}
+          </div>
+          <div style="margin-top:7px;text-align:center">
+            <span class="status ${statusClass(o.st)}">
+              ${statusIcon(o.st)}
+              ${escapeHTML(o.st)}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="customer-line">
+        <div>
+          <div class="customer-name">👤 ${customer}</div>
+          <div class="customer-phone">${phone}</div>
+        </div>
+
+        ${features.customerPanel ? `<button
+          class="btn btn-soft"
+          onclick="openCustomerModal('${id}')"
+          style="padding:8px 10px;font-size:10px"
+        >
+          ✎ اطلاعات مشتری
+        </button>` : `<button
+          class="btn btn-soft"
+          onclick="customerLocked()"
+          style="padding:8px 10px;font-size:10px;opacity:.75"
+        >
+          🔒 اطلاعات مشتری
+        </button>`}
+      </div>
+
+      <div class="items">
+        ${itemsHTML}
+      </div>
+
+      ${o.x ? `
+        <div class="order-note">
+          📝 ${escapeHTML(o.x)}
+        </div>
+      ` : ''}
+
+      <div class="order-bottom">
+        <div>
+          <div class="total-label">مبلغ نهایی سفارش</div>
+          <div class="total-price">
+            ${money(o.v)}
+          </div>
+        </div>
+
+        <div class="order-actions">
+          <button class="btn btn-soft" onclick="printOrderReceipt('${id}')">
+            🖨 چاپ فیش
+          </button>
+          ${actions}
+        </div>
+      </div>
+
+    </article>
+  `;
+}
+
+
+/************************************************************
+ * STATUS ACTIONS
+ ************************************************************/
+
+function actionButtons(o) {
+  const buttons = [];
+
+  if (o.st === 'جدید' || o.st === 'در انتظار') {
+    buttons.push(`
+      <button class="btn btn-blue"
+        onclick="changeStatus('${escapeHTML(o.i)}','در حال آماده‌سازی')">
+        🍳 شروع آماده‌سازی
+      </button>
+    `);
+  }
+
+  if (o.st === 'در حال آماده‌سازی') {
+    buttons.push(`
+      <button class="btn btn-green"
+        onclick="changeStatus('${escapeHTML(o.i)}','آماده تحویل')">
+        ✓ آماده شد
+      </button>
+    `);
+  }
+
+  if (o.st === 'آماده تحویل') {
+    buttons.push(`
+      <button class="btn btn-green"
+        onclick="changeStatus('${escapeHTML(o.i)}','تحویل شد')">
+        📦 تحویل سفارش
+      </button>
+    `);
+  }
+
+  if (o.st === 'تحویل شد') {
+    buttons.push(`
+      <button class="btn btn-primary"
+        onclick="changeStatus('${escapeHTML(o.i)}','در انتظار تسویه')">
+        💳 تسویه حساب
+      </button>
+    `);
+  }
+
+  if (o.st === 'در انتظار تسویه') {
+    buttons.push(`
+      <button class="btn btn-green"
+        onclick="changeStatus('${escapeHTML(o.i)}','تکمیل‌شده')">
+        ✓ پرداخت شد
+      </button>
+    `);
+  }
+
+  if (isActive(o)) {
+    buttons.push(`
+      <button class="btn btn-red"
+        onclick="cancelOrder('${escapeHTML(o.i)}')">
+        لغو
+      </button>
+    `);
+  }
+
+  if (DONE.includes(o.st)) {
+    buttons.push(`
+      <button class="btn btn-soft"
+        onclick="changeStatus('${escapeHTML(o.i)}','در انتظار')">
+        بازگشایی
+      </button>
+    `);
+  }
+
+  return buttons.join('');
+}
+
+
+async function changeStatus(id, status) {
+  const order = orders.get(String(id));
+
+  if (!order) {
+    toast('سفارش پیدا نشد.', 'error');
+    return;
+  }
+
+  const oldStatus = order.st;
+
+  order.st = status;
+
+  renderAll();
+
+  try {
+    await apiPost({
+      action:'setStatus',
+      row:order.r,
+      id:order.i,
+      status:status
+    });
+
+    toast('وضعیت سفارش تغییر کرد.', 'success');
+
+  } catch (err) {
+    order.st = oldStatus;
+
+    renderAll();
+
+    toast(err.message, 'error');
+  }
+}
+
+
+async function cancelOrder(id) {
+  if (!confirm('آیا از لغو این سفارش مطمئن هستید؟')) {
+    return;
+  }
+
+  await changeStatus(id, 'لغو شده');
+}
+
+
+/************************************************************
+ * OPTIONAL CUSTOMER MODAL
+ ************************************************************/
+
+function customerLocked() {
+  toast('🔒 این امکان برای شما فراهم نیست. برای فعال‌سازی «ثبت مشتری در پنل سالن‌دار» با پشتیبانی تماس بگیرید.', 'error');
+}
+
+function openCustomerModal(id) {
+  if (!features.customerPanel) return customerLocked();
+  const order = orders.get(String(id));
+
+  if (!order) return;
+
+  customerOrder = order;
+
+  $('customerName').value = order.n || '';
+  $('customerPhone').value = order.p || '';
+
+  $('customerModal').classList.add('show');
+}
+
+
+function closeCustomerModal() {
+  $('customerModal').classList.remove('show');
+  customerOrder = null;
+}
+
+
+async function submitCustomer() {
+  if (!customerOrder) return;
+
+  const name = $('customerName').value.trim();
+
+  const phone = normalizeDigits(
+    $('customerPhone').value
+  ).replace(/\D/g,'');
+
+  if (!name && !phone) {
+    toast('حداقل نام یا شماره تماس را وارد کنید.', 'error');
+    return;
+  }
+
+  if (phone && !/^09\d{9}$/.test(phone)) {
+    toast('شماره موبایل معتبر نیست.', 'error');
+    return;
+  }
+
+  const btn = $('saveCustomerBtn');
+
+  btn.disabled = true;
+  btn.textContent = 'در حال ثبت...';
+
+  try {
+    const result = await apiPost({
+      action:'saveCustomer',
+      row:customerOrder.r,
+      id:customerOrder.i,
+      name:name,
+      phone:phone
+    });
+
+    customerOrder.n = result.name || name;
+    customerOrder.p = result.phone || phone;
+
+    orders.set(String(customerOrder.i), customerOrder);
+
+    closeCustomerModal();
+
+    renderAll();
+
+    toast('اطلاعات مشتری ثبت شد.', 'success');
+
+  } catch (err) {
+    toast(err.message, 'error');
+
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'ثبت اطلاعات';
+  }
+}
+
+
+/************************************************************
+ * RECEIPT PRINTING
+ * چاپ فیش سفارش روی پرینتر حرارتی (۸۰ یا ۵۸ میلی‌متر)
+ ************************************************************/
+
+const RECEIPT_KEY = 'cafe_waiter_receipt_settings_v1';
+
+const RECEIPT_DEFAULTS = {
+  name:'کافه',
+  subtitle:'',
+  logo:'',            // آدرس یا داده‌ی لوگو؛ از پنجره‌ی تنظیمات هم قابل انتخاب است
+  phone:'',
+  address:'',
+  footer:'از حضور شما سپاسگزاریم',
+  paper:'80',
+  copies:'1',
+  showCustomer:true,
+  showBarcode:true,
+  autoPrint:false
+};
+
+function loadReceiptSettings() {
+  try {
+    const raw = localStorage.getItem(RECEIPT_KEY);
+
+    if (raw) {
+      return { ...RECEIPT_DEFAULTS, ...JSON.parse(raw) };
+    }
+  } catch (e) {}
+
+  return { ...RECEIPT_DEFAULTS };
+}
+
+function persistReceiptSettings(settings) {
+  try {
+    localStorage.setItem(RECEIPT_KEY, JSON.stringify(settings));
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+let receiptSettings = loadReceiptSettings();
+
+let receiptFormLogo = '';
+
+let receiptPreviewTimer = null;
+
+const printQueue = [];
+
+let printQueueRunning = false;
+
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+
+/* ---------- helpers ---------- */
+
+function faDigits(v) {
+  return String(v ?? '').replace(/[0-9]/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+}
+
+function receiptDate(ts) {
+  try {
+    return new Date(ts).toLocaleDateString('fa-IR-u-ca-persian', {
+      timeZone:'Asia/Tehran',
+      year:'numeric',
+      month:'2-digit',
+      day:'2-digit'
+    });
+  } catch (e) {
+    return '';
+  }
+}
+
+function receiptTime(ts) {
+  return new Date(ts).toLocaleTimeString('fa-IR', {
+    timeZone:'Asia/Tehran',
+    hour:'2-digit',
+    minute:'2-digit'
+  });
+}
+
+
+/* ---------- Code 39 barcode ---------- */
+
+const CODE39 = {
+  '0':'nnnwwnwnn','1':'wnnwnnnnw','2':'nnwwnnnnw','3':'wnwwnnnnn',
+  '4':'nnnwwnnnw','5':'wnnwwnnnn','6':'nnwwwnnnn','7':'nnnwnnwnw',
+  '8':'wnnwnnwnn','9':'nnwwnnwnn','A':'wnnnnwnnw','B':'nnwnnwnnw',
+  'C':'wnwnnwnnn','D':'nnnnwwnnw','E':'wnnnwwnnn','F':'nnwnwwnnn',
+  'G':'nnnnnwwnw','H':'wnnnnwwnn','I':'nnwnnwwnn','J':'nnnnwwwnn',
+  'K':'wnnnnnnww','L':'nnwnnnnww','M':'wnwnnnnwn','N':'nnnnwnnww',
+  'O':'wnnnwnnwn','P':'nnwnwnnwn','Q':'nnnnnnwww','R':'wnnnnnwwn',
+  'S':'nnwnnnwwn','T':'nnnnwnwwn','U':'wwnnnnnnw','V':'nwwnnnnnw',
+  'W':'wwwnnnnnn','X':'nwnnwnnnw','Y':'wwnnwnnnn','Z':'nwwnwnnnn',
+  '-':'nwnnnnwnw','.':'wwnnnnwnn',' ':'nwwnnnwnn','*':'nwnnwnwnn'
+};
+
+function code39SVG(text) {
+  const full = '*' + text + '*';
+
+  let x = 0;
+
+  const bars = [];
+
+  for (const ch of full) {
+    const p = CODE39[ch];
+
+    if (!p) return '';
+
+    for (let i = 0; i < 9; i++) {
+      const w = p[i] === 'w' ? 3 : 1;
+
+      if (i % 2 === 0) {
+        bars.push(`<rect x="${x}" y="0" width="${w}" height="40"/>`);
+      }
+
+      x += w;
+    }
+
+    x += 1;
+  }
+
+  const total = x - 1;
+
+  const width = Math.min(Math.round(total * 1.5), 240);
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} 40" preserveAspectRatio="none" style="width:${width}px;height:34px;display:inline-block" shape-rendering="crispEdges">${bars.join('')}</svg>`;
+}
+
+
+/* ---------- receipt HTML ---------- */
+
+function receiptSheet(o, s, copyNo, copies) {
+  const lines = Array.isArray(o.l) ? o.l : [];
+
+  const sum = lines.reduce((a, l) => a + (Number(l.v) || 0), 0);
+
+  const total = Number(o.v) || 0;
+
+  const diff = lines.length ? Math.round(total - sum) : 0;
+
+  const code = String(o.c || String(o.i || '').slice(-6) || '—');
+
+  const ts = o.t || Date.now();
+
+  const rows = lines.length
+    ? lines.map(l => {
+        const opts = (l.s || [])
+          .map(x => x.filter(Boolean).join(': '))
+          .filter(Boolean)
+          .join('، ');
+
+        const qty = Number(l.q) || 0;
+
+        const unit = qty > 1
+          ? Math.round((Number(l.v) || 0) / qty)
+          : 0;
+
+        return `
+          <div class="tr">
+            <div>
+              <div class="nm">${escapeHTML(l.n)}</div>
+              ${opts ? `<div class="op">${escapeHTML(opts)}</div>` : ''}
+              ${unit ? `<div class="op">هر عدد: ${faNumber(unit)}</div>` : ''}
+              ${l.x ? `<div class="op">* ${escapeHTML(l.x)}</div>` : ''}
+            </div>
+            <div class="q">${faNumber(qty)}</div>
+            <div class="a">${faNumber(l.v)}</div>
+          </div>`;
+      }).join('')
+    : `<div class="tr"><div class="op">جزئیات اقلام ثبت نشده است.</div><div></div><div></div></div>`;
+
+  const bcText = normalizeDigits(o.c || '').toUpperCase();
+
+  const barcode = s.showBarcode && /^[0-9A-Z.\- ]{1,16}$/.test(bcText)
+    ? code39SVG(bcText)
+    : '';
+
+  const hasCustomer = s.showCustomer && (o.n || o.p);
+
+  const metaRows = [];
+
+  metaRows.push(`<div class="r"><span class="k">تاریخ</span><span class="v">${escapeHTML(receiptDate(ts))}</span></div>`);
+  metaRows.push(`<div class="r"><span class="k">ساعت</span><span class="v">${escapeHTML(receiptTime(ts))}</span></div>`);
+
+  if (hasCustomer && o.n) {
+    metaRows.push(`<div class="r"><span class="k">مشتری</span><span class="v">${escapeHTML(o.n)}</span></div>`);
+  }
+
+  if (hasCustomer && o.p) {
+    metaRows.push(`<div class="r"><span class="k">تلفن</span><span class="v" dir="ltr">${escapeHTML(o.p)}</span></div>`);
+  }
+
+  const extra = diff === 0 ? '' : `
+    <div class="sum">
+      <div class="r"><span>جمع اقلام</span><span>${faNumber(sum)}</span></div>
+      <div class="r"><span>${diff < 0 ? 'تخفیف' : 'سایر هزینه‌ها'}</span><span>${diff < 0 ? '−' : '+'}${faNumber(Math.abs(diff))}</span></div>
+    </div>`;
+
+  return `
+  <div class="sheet">
+    <div class="receipt">
+
+      <div class="head">
+        ${s.logo ? `<img class="logo" src="${escapeHTML(s.logo)}" alt="">` : ''}
+        <div class="cafe">${escapeHTML(s.name || 'کافه')}</div>
+        ${s.subtitle ? `<div class="subt">${escapeHTML(s.subtitle)}</div>` : ''}
+        ${s.address ? `<div class="info">${escapeHTML(s.address)}</div>` : ''}
+        ${s.phone ? `<div class="info">تلفن: <span dir="ltr">${escapeHTML(s.phone)}</span></div>` : ''}
+      </div>
+
+      <div class="solid"></div>
+
+      <div class="title">فیش سفارش${copies > 1 ? ` — نسخه ${faNumber(copyNo)} از ${faNumber(copies)}` : ''}</div>
+
+      <div class="hero">
+        <div><small>شماره سفارش</small><b dir="ltr">${escapeHTML(code)}</b></div>
+        <div><small>میز</small><b>${escapeHTML(faDigits(o.m || '—'))}</b></div>
+      </div>
+
+      <div class="meta">${metaRows.join('')}</div>
+
+      <div class="th">
+        <div>شرح</div>
+        <div class="q">تعداد</div>
+        <div class="a">مبلغ</div>
+      </div>
+
+      ${rows}
+
+      ${o.x ? `<div class="note">توضیحات: ${escapeHTML(o.x)}</div>` : ''}
+
+      <div class="dash"></div>
+
+      ${extra}
+
+      <div class="total">
+        <span>مبلغ قابل پرداخت</span>
+        <b>${faNumber(total)}<i>تومان</i></b>
+      </div>
+
+      ${barcode ? `<div class="bc">${barcode}<small>${escapeHTML(bcText)}</small></div>` : ''}
+
+      <div class="dash"></div>
+
+      <div class="foot">
+        ${s.footer ? `<div class="t">${escapeHTML(s.footer)}</div>` : ''}
+        <div class="s">زمان چاپ: ${escapeHTML(receiptDate(Date.now()))} - ${escapeHTML(receiptTime(Date.now()))}</div>
+      </div>
+
+    </div>
+  </div>`;
+}
+
+
+function receiptDocument(list, s, opts = {}) {
+  const mm = String(s.paper) === '58' ? 58 : 80;
+
+  const w = mm === 58 ? 48 : 72;
+
+  const amtW = mm === 58 ? 17 : 21;
+
+  const copies = Math.min(3, Math.max(1, Number(s.copies) || 1));
+
+  const sheets = [];
+
+  list.forEach(o => {
+    for (let i = 1; i <= copies; i++) {
+      sheets.push(receiptSheet(o, s, i, copies));
+    }
+  });
+
+  return `<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>فیش سفارش</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+@page{size:${mm}mm auto;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff}
+body{
+  width:${mm}mm;
+  font-family:'Vazirmatn',Tahoma,'Segoe UI',sans-serif;
+  color:#000;
+  font-size:12px;
+  font-weight:500;
+  line-height:1.7;
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact;
+}
+body.preview{
+  width:auto;
+  background:#e9eaf0;
+  padding:14px 0 4px;
+}
+.sheet{
+  width:${mm}mm;
+  background:#fff;
+  page-break-after:always;
+  break-after:page;
+}
+.sheet:last-child{page-break-after:auto;break-after:auto}
+body.preview .sheet{
+  margin:0 auto 14px;
+  box-shadow:0 4px 18px rgba(0,0,0,.16);
+}
+.receipt{
+  width:${w}mm;
+  margin:0 auto;
+  padding:4mm 0 10mm;
+}
+
+.head{text-align:center;padding-bottom:1mm}
+.logo{
+  display:block;
+  margin:0 auto 2mm;
+  max-width:${Math.round(w * 0.7)}mm;
+  max-height:24mm;
+  object-fit:contain;
+  filter:grayscale(1) contrast(1.6);
+}
+.cafe{font-size:21px;font-weight:800;line-height:1.4}
+.subt{font-size:11px;font-weight:600}
+.info{font-size:10px;font-weight:500;margin-top:.8mm;line-height:1.6}
+
+.solid{border-top:2px solid #000;margin:2.5mm 0}
+.dash{border-top:1.5px dashed #000;margin:2.5mm 0}
+
+.title{text-align:center;font-size:11px;font-weight:700}
+
+.hero{display:flex;gap:2mm;margin:2mm 0}
+.hero>div{
+  flex:1;
+  border:2px solid #000;
+  border-radius:2mm;
+  text-align:center;
+  padding:1mm 0 1.2mm;
+}
+.hero small{display:block;font-size:10px;font-weight:600;line-height:1.5}
+.hero b{display:block;font-size:20px;font-weight:800;line-height:1.3}
+
+.meta{font-size:11px;margin-bottom:2mm}
+.meta .r{display:flex;justify-content:space-between;gap:3mm;padding:.5mm 0}
+.meta .k{font-weight:600}
+.meta .v{font-weight:700}
+
+.th,.tr{
+  display:grid;
+  grid-template-columns:1fr 9mm ${amtW}mm;
+  column-gap:1.5mm;
+  align-items:start;
+}
+.th{
+  font-size:10px;
+  font-weight:700;
+  border-top:1.5px solid #000;
+  border-bottom:1.5px solid #000;
+  padding:.8mm 0;
+}
+.tr{padding:1.4mm 0;border-bottom:1px dotted #000}
+.tr:last-of-type{border-bottom:0}
+.nm{font-size:12px;font-weight:700;line-height:1.55}
+.op{font-size:10px;font-weight:500;line-height:1.55}
+.q{text-align:center;font-weight:800;font-size:13px}
+.th .q{font-size:10px;font-weight:700}
+.a{text-align:left;font-weight:700;white-space:nowrap}
+
+.note{
+  border:1.5px dashed #000;
+  border-radius:2mm;
+  padding:1.3mm 2mm;
+  margin-top:2mm;
+  font-size:11px;
+  font-weight:600;
+  line-height:1.6;
+}
+
+.sum{font-size:11px;margin-bottom:1mm}
+.sum .r{display:flex;justify-content:space-between;padding:.4mm 0;font-weight:600}
+
+.total{
+  border:2px solid #000;
+  border-radius:2mm;
+  padding:1.6mm 3mm;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:2mm;
+}
+.total span{font-size:12px;font-weight:700}
+.total b{font-size:19px;font-weight:800;white-space:nowrap}
+.total i{font-style:normal;font-size:10px;font-weight:600;margin-right:1mm}
+
+.bc{text-align:center;margin-top:3mm;direction:ltr}
+.bc small{display:block;font-size:10px;font-weight:600;letter-spacing:2px;margin-top:.5mm}
+
+.foot{text-align:center}
+.foot .t{font-size:12px;font-weight:700}
+.foot .s{font-size:9px;font-weight:500;margin-top:1mm}
+</style>
+</head>
+<body class="${opts.preview ? 'preview' : ''}">
+${sheets.join('')}
+</body>
+</html>`;
+}
+
+
+/* ---------- printing ---------- */
+
+function printReceipt(target, settings) {
+  const order = (target && typeof target === 'object')
+    ? target
+    : orders.get(String(target));
+
+  if (!order) {
+    toast('سفارش پیدا نشد.', 'error');
+    return Promise.resolve();
+  }
+
+  const s = settings || receiptSettings;
+
+  return new Promise(resolve => {
+    const frame = document.createElement('iframe');
+
+    frame.setAttribute('aria-hidden', 'true');
+
+    frame.style.cssText =
+      'position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0;pointer-events:none';
+
+    let finished = false;
+
+    const done = () => {
+      if (finished) return;
+
+      finished = true;
+
+      setTimeout(() => frame.remove(), 500);
+
+      resolve();
+    };
+
+    frame.onload = async () => {
+      try {
+        const win = frame.contentWindow;
+        const doc = frame.contentDocument;
+
+        await Promise.race([doc.fonts.ready, wait(2500)]);
+
+        await Promise.race([
+          Promise.all([...doc.images].map(img =>
+            img.decode ? img.decode().catch(() => {}) : null
+          )),
+          wait(1500)
+        ]);
+
+        win.addEventListener('afterprint', done);
+
+        win.focus();
+        win.print();
+
+      } catch (err) {
+        toast('چاپ فیش انجام نشد.', 'error');
+        done();
+      }
+    };
+
+    frame.srcdoc = receiptDocument([order], s);
+
+    document.body.appendChild(frame);
+
+    setTimeout(done, 120000);
+  });
+}
+
+
+function printOrderReceipt(id) {
+  toast('فیش برای چاپ ارسال شد.');
+
+  printReceipt(id);
+}
+
+
+function queuePrint(order) {
+  printQueue.push(order);
+
+  if (!printQueueRunning) {
+    runPrintQueue();
+  }
+}
+
+
+async function runPrintQueue() {
+  printQueueRunning = true;
+
+  while (printQueue.length) {
+    await printReceipt(printQueue.shift());
+  }
+
+  printQueueRunning = false;
+}
+
+
+/* ---------- settings modal ---------- */
+
+function sampleReceiptOrder() {
+  return {
+    r:0,
+    i:'sample',
+    c:'A1024',
+    t:Date.now(),
+    d:'',
+    m:'5',
+    n:'علی رضایی',
+    p:'09121234567',
+    st:'جدید',
+    v:375000,
+    x:'لطفاً قهوه‌ها داغ سرو شود.',
+    l:[
+      { n:'لاته', q:2, v:180000, s:[['شیر','بدون لاکتوز']], x:'' },
+      { n:'چیزکیک نیویورکی', q:1, v:120000, s:[], x:'' },
+      { n:'قهوه ترک', q:1, v:75000, s:[], x:'کم‌شیرین' }
+    ]
+  };
+}
+
+
+function readReceiptForm() {
+  return {
+    ...receiptSettings,
+    name:$('rsName').value.trim(),
+    subtitle:$('rsSubtitle').value.trim(),
+    phone:$('rsPhone').value.trim(),
+    address:$('rsAddress').value.trim(),
+    footer:$('rsFooter').value.trim(),
+    paper:$('rsPaper').value,
+    copies:$('rsCopies').value,
+    showCustomer:$('rsShowCustomer').checked,
+    showBarcode:$('rsShowBarcode').checked,
+    autoPrint:$('rsAutoPrint').checked,
+    logo:receiptFormLogo
+  };
+}
+
+
+function refreshLogoThumb() {
+  const box = $('rsLogoThumb');
+
+  box.innerHTML = receiptFormLogo
+    ? `<img src="${escapeHTML(receiptFormLogo)}" alt="">`
+    : 'بدون لوگو';
+}
+
+
+function openReceiptSettings() {
+  const s = receiptSettings;
+
+  $('rsName').value = s.name || '';
+  $('rsSubtitle').value = s.subtitle || '';
+  $('rsPhone').value = s.phone || '';
+  $('rsAddress').value = s.address || '';
+  $('rsFooter').value = s.footer || '';
+  $('rsPaper').value = String(s.paper) === '58' ? '58' : '80';
+  $('rsCopies').value = String(s.copies || '1');
+  $('rsShowCustomer').checked = !!s.showCustomer;
+  $('rsShowBarcode').checked = !!s.showBarcode;
+  $('rsAutoPrint').checked = !!s.autoPrint;
+
+  receiptFormLogo = s.logo || '';
+
+  refreshLogoThumb();
+
+  $('receiptModal').classList.add('show');
+
+  updateReceiptPreview();
+}
+
+
+function closeReceiptSettings() {
+  $('receiptModal').classList.remove('show');
+
+  $('receiptPreview').srcdoc = '';
+}
+
+
+function onReceiptFormChange() {
+  clearTimeout(receiptPreviewTimer);
+
+  receiptPreviewTimer = setTimeout(updateReceiptPreview, 250);
+}
+
+
+function updateReceiptPreview() {
+  $('receiptPreview').srcdoc = receiptDocument(
+    [sampleReceiptOrder()],
+    readReceiptForm(),
+    { preview:true }
+  );
+}
+
+
+function handleLogoFile(file) {
+  if (!file) return;
+
+  const reader = new FileReader();
+
+  reader.onload = () => {
+    const img = new Image();
+
+    img.onload = () => {
+      const scale = Math.min(1, 360 / img.width);
+
+      const canvas = document.createElement('canvas');
+
+      canvas.width = Math.max(1, Math.round(img.width * scale));
+      canvas.height = Math.max(1, Math.round(img.height * scale));
+
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+      receiptFormLogo = canvas.toDataURL('image/png');
+
+      refreshLogoThumb();
+
+      updateReceiptPreview();
+    };
+
+    img.onerror = () => toast('فایل تصویر معتبر نیست.', 'error');
+
+    img.src = reader.result;
+  };
+
+  reader.readAsDataURL(file);
+}
+
+
+function removeReceiptLogo() {
+  receiptFormLogo = '';
+
+  refreshLogoThumb();
+
+  updateReceiptPreview();
+}
+
+
+function saveReceiptSettings() {
+  const s = readReceiptForm();
+
+  if (!s.name) {
+    toast('نام کافه را وارد کنید.', 'error');
+    return;
+  }
+
+  receiptSettings = s;
+
+  if (persistReceiptSettings(s)) {
+    toast('تنظیمات فیش ذخیره شد.', 'success');
+  } else {
+    toast('ذخیره در مرورگر ممکن نشد؛ تنظیمات فقط تا بستن صفحه معتبر است.', 'error');
+  }
+
+  closeReceiptSettings();
+}
+
+
+function testPrintReceipt() {
+  printReceipt(sampleReceiptOrder(), readReceiptForm());
+}
+
+
+/************************************************************
+ * START
+ ************************************************************/
+
+document.addEventListener('DOMContentLoaded', () => {
+  if ('Notification' in window &&
+      Notification.permission === 'default') {
+    Notification.requestPermission().catch(() => {});
+  }
+
+  initApp();
+});
+
+</script>
+</body>
+</html>
