@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>داشبورد لحظه‌ای کافه</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{
+  --bg:#0b0d12;
+  --bg2:#0f1219;
+  --surface:rgba(22,26,36,.96);
+  --surface-solid:#161a24;
+  --surface2:rgba(32,38,52,.7);
+  --line:rgba(255,255,255,.08);
+  --line-soft:rgba(255,255,255,.04);
+  --tx:#eef2f8;
+  --tx2:#b8c2d1;
+  --mu:#7a8494;
+  --ac:#f08a4a;
+  --ac-soft:rgba(240,138,74,.15);
+  --ok:#4dd49b;
+  --ok-soft:rgba(77,212,155,.14);
+  --bad:#f16b6b;
+  --bad-soft:rgba(241,107,107,.14);
+  --warn:#f5c562;
+  --warn-soft:rgba(245,197,98,.14);
+  --info:#6ab0f5;
+  --info-soft:rgba(106,176,245,.14);
+  --violet:#b083f5;
+  --shadow:0 20px 50px rgba(0,0,0,.45),0 4px 14px rgba(0,0,0,.3);
+  --shadow-sm:0 6px 20px rgba(0,0,0,.3);
+  --inset:inset 0 1px 0 rgba(255,255,255,.06);
+  --r:20px;
+  --blur:22px;
+}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{
+  margin:0;color:var(--tx);font:14px/1.7 Vazirmatn,sans-serif;
+  background:var(--bg);
+  background-image:
+    radial-gradient(1200px 700px at 85% -10%,rgba(240,138,74,.13),transparent 60%),
+    radial-gradient(900px 600px at -5% 20%,rgba(106,176,245,.10),transparent 60%),
+    radial-gradient(800px 600px at 50% 110%,rgba(176,131,245,.08),transparent 60%);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+.wrap{max-width:1480px;margin:auto;padding:24px 26px 60px}
+@media(max-width:760px){.wrap{padding:16px 14px 40px}}
+
+/* ===== HEADER ===== */
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.hl{display:flex;align-items:center;gap:14px}
+.logo{
+  width:52px;height:52px;border-radius:16px;
+  background:linear-gradient(135deg,#f6a76e,#e06428);
+  display:grid;place-items:center;font-size:26px;
+  box-shadow:0 12px 30px rgba(240,138,74,.35),inset 0 1px 0 rgba(255,255,255,.4);
+  flex-shrink:0;
+}
+h1{font-size:22px;margin:0;font-weight:800;letter-spacing:-.3px;background:linear-gradient(135deg,#fff,#b8c2d1);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mu);font-size:12px;font-weight:500}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.seg{
+  display:flex;background:var(--surface);border:1px solid var(--line);
+  border-radius:14px;padding:4px;
+  box-shadow:var(--inset),var(--shadow-sm);
+}
+.seg button{
+  background:transparent;color:var(--tx2);border:0;
+  padding:8px 15px;border-radius:10px;font:inherit;font-weight:600;font-size:12px;
+  cursor:pointer;transition:all .2s;white-space:nowrap;
+}
+.seg button:hover{color:#fff}
+.seg button.on{
+  background:linear-gradient(135deg,#f08a4a,#e06428);color:#fff;
+  box-shadow:0 6px 16px rgba(240,138,74,.4),inset 0 1px 0 rgba(255,255,255,.3);
+}
+.ib{
+  width:44px;height:44px;border-radius:14px;
+  background:var(--surface);border:1px solid var(--line);
+  color:var(--tx2);font-size:16px;cursor:pointer;transition:all .2s;
+  display:grid;place-items:center;box-shadow:var(--inset),var(--shadow-sm);
+}
+.ib:hover{color:#fff;border-color:rgba(240,138,74,.4);transform:translateY(-1px)}
+.pill{
+  display:flex;align-items:center;gap:9px;
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:30px;padding:8px 15px;font-size:12px;font-weight:600;box-shadow:var(--inset),var(--shadow-sm);
+  color:var(--ok);white-space:nowrap;
+}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--ok);animation:pl 2s infinite;flex-shrink:0}
+.pill.off{color:var(--bad)}.pill.off .dot{background:var(--bad);animation:none}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(77,212,155,.55)}70%{box-shadow:0 0 0 10px rgba(77,212,155,0)}100%{box-shadow:0 0 0 0 rgba(77,212,155,0)}}
+
+/* ===== CARDS BASE ===== */
+.card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--r);
+  padding:20px;
+  box-shadow:var(--inset),var(--shadow-sm);
+  position:relative;overflow:hidden;min-width:0;
+}
+.card::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.05),transparent 40%);
+}
+.card h2{
+  font-size:13px;margin:0 0 16px;font-weight:700;color:var(--tx2);
+  letter-spacing:.2px;position:relative;z-index:1;
+  display:flex;align-items:center;gap:8px;
+}
+.card h2::before{
+  content:"";width:4px;height:14px;border-radius:2px;
+  background:linear-gradient(180deg,#f6a76e,#e06428);
+}
+
+/* ===== KPIs ===== */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
+.kpi{padding:20px}
+.kpi-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px}
+.kpi-label{color:var(--mu);font-size:12px;font-weight:600}
+.kpi-icon{
+  width:42px;height:42px;border-radius:13px;
+  display:grid;place-items:center;font-size:19px;flex-shrink:0;
+  border:1px solid;position:relative;
+}
+.kpi-icon.a{background:var(--ac-soft);color:var(--ac);border-color:rgba(240,138,74,.25)}
+.kpi-icon.b{background:var(--info-soft);color:var(--info);border-color:rgba(106,176,245,.25)}
+.kpi-icon.c{background:var(--ok-soft);color:var(--ok);border-color:rgba(77,212,155,.25)}
+.kpi-icon.d{background:var(--violet);background:rgba(176,131,245,.14);color:var(--violet);border-color:rgba(176,131,245,.25)}
+.kpi b{display:block;font-size:28px;font-weight:800;margin:4px 0 6px;letter-spacing:-.5px;color:#fff;line-height:1.15}
+.kpi small{color:var(--mu);font-size:11px;font-weight:500}
+.kpi .delta{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:3px 8px;border-radius:8px;font-size:11px;font-weight:700;margin-left:5px;
+}
+.kpi .delta.up{background:var(--ok-soft);color:var(--ok)}
+.kpi .delta.down{background:var(--bad-soft);color:var(--bad)}
+.kpi .delta.flat{background:rgba(255,255,255,.06);color:var(--mu)}
+
+/* ===== GRID ===== */
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-bottom:14px}
+.c8{grid-column:span 8}.c7{grid-column:span 7}.c6{grid-column:span 6}.c5{grid-column:span 5}.c4{grid-column:span 4}.c3{grid-column:span 3}
+
+.chart{position:relative;height:310px}
+.chart-sm{position:relative;height:200px}
+
+/* ===== FEED ===== */
+.feed{display:grid;gap:8px;max-height:346px;overflow:auto;padding-inline-end:4px;position:relative;z-index:1}
+.feed::-webkit-scrollbar{width:6px}
+.feed::-webkit-scrollbar-track{background:transparent}
+.feed::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:3px}
+.ord{
+  display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;
+  background:var(--surface2);border:1px solid var(--line-soft);
+  border-radius:14px;padding:11px 13px;
+  transition:all .2s;
+}
+.ord:hover{background:rgba(40,48,64,.8);border-color:var(--line)}
+.ord.new{animation:flashIn 2.8s ease}
+@keyframes flashIn{
+  0%,25%{background:rgba(240,138,74,.2);border-color:rgba(240,138,74,.5);transform:scale(1.01)}
+  100%{background:var(--surface2);border-color:var(--line-soft);transform:scale(1)}
+}
+.tb{
+  min-width:46px;height:46px;border-radius:13px;
+  background:linear-gradient(135deg,rgba(240,138,74,.15),rgba(240,138,74,.05));
+  border:1px solid rgba(240,138,74,.2);
+  display:grid;place-items:center;font-weight:800;font-size:14px;color:var(--ac);
+  flex-shrink:0;
+}
+.ord b{color:#fff;font-weight:700}
+.ord small{color:var(--mu);display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}
+.ord .meta{color:var(--mu);font-size:11px;font-weight:500}
+.chip{
+  font-size:10px;padding:4px 10px;border-radius:20px;white-space:nowrap;
+  font-weight:700;letter-spacing:.2px;
+}
+
+/* ===== BARS ===== */
+.br{
+  display:grid;grid-template-columns:minmax(80px,140px) 1fr 70px;
+  gap:12px;align-items:center;margin:11px 0;font-size:12px;
+  position:relative;z-index:1;
+}
+.br span{
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  color:var(--tx2);font-weight:600;
+}
+.bar{height:9px;background:rgba(255,255,255,.06);border-radius:6px;overflow:hidden;position:relative}
+.bar i{
+  display:block;height:100%;border-radius:6px;
+  background:linear-gradient(90deg,#f6a76e,#e06428);
+  box-shadow:0 0 12px rgba(240,138,74,.4);
+  transition:width .7s cubic-bezier(.2,.9,.3,1);
+  position:relative;
+}
+.bar i::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.25));
+  border-radius:inherit;
+}
+.br em{font-style:normal;color:var(--mu);text-align:left;font-weight:600;font-size:11px}
+
+/* ===== HEATMAP ===== */
+.heat{display:grid;grid-template-columns:34px repeat(24,1fr);gap:3px;direction:ltr}
+.heat .hl{font-size:9px;color:var(--mu);text-align:center;line-height:20px;font-weight:600}
+.heat .dl{font-size:11px;color:var(--mu);line-height:22px;text-align:right;direction:rtl;font-weight:600}
+.hc{
+  height:22px;border-radius:5px;
+  background:linear-gradient(135deg,#f6a76e,#e06428);
+  transition:all .2s;cursor:pointer;
+  border:1px solid transparent;
+}
+.hc:hover{transform:scale(1.15);border-color:#fff;z-index:2;position:relative}
+
+/* ===== STACK BAR ===== */
+.stack{
+  display:flex;height:14px;border-radius:8px;overflow:hidden;gap:2px;margin:8px 0 14px;
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.3);
+}
+.stack i{transition:flex .5s}
+.lg{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12px;color:var(--tx2);font-weight:600}
+.lg span{display:inline-flex;align-items:center;gap:6px}
+.lg i{display:inline-block;width:9px;height:9px;border-radius:3px;flex-shrink:0}
+
+/* ===== EMPTY / TOAST ===== */
+.empty{color:var(--mu);text-align:center;padding:35px 0;font-size:12px;font-weight:500}
+.toast{
+  position:fixed;bottom:24px;left:24px;z-index:50;
+  background:linear-gradient(135deg,#f08a4a,#e06428);color:#fff;
+  padding:15px 22px;border-radius:16px;font-weight:700;font-size:13px;
+  display:none;box-shadow:0 20px 60px rgba(240,138,74,.5),inset 0 1px 0 rgba(255,255,255,.3);
+  border:1px solid rgba(255,255,255,.15);
+  max-width:calc(100% - 48px);
+}
+.toast.show{display:block;animation:slideUp .35s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px) scale(.95)}to{opacity:1;transform:none}}
+
+/* ===== LOGIN ===== */
+.login{
+  position:fixed;inset:0;background:rgba(11,13,18,.92);display:none;place-items:center;z-index:100;padding:20px;
+}
+.login.show{display:grid}
+.login form{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:24px;padding:32px 28px;width:min(380px,100%);
+  display:grid;gap:16px;
+  box-shadow:var(--shadow),var(--inset);
+  text-align:center;position:relative;overflow:hidden;
+}
+.login form::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.06),transparent 40%);
+}
+.login .logo{margin:0 auto 4px;width:60px;height:60px;font-size:30px;position:relative}
+.login h2{margin:0;font-size:20px;position:relative}
+.login .sub{margin:0;position:relative}
+.login input{
+  background:rgba(255,255,255,.06);border:1px solid var(--line);
+  color:var(--tx);border-radius:13px;padding:13px 14px;font:inherit;
+  text-align:center;direction:ltr;transition:all .2s;position:relative;
+}
+.login input:focus{outline:none;border-color:rgba(240,138,74,.5);background:rgba(255,255,255,.09);box-shadow:0 0 0 4px rgba(240,138,74,.12)}
+.login button{
+  background:linear-gradient(135deg,#f08a4a,#e06428);color:#fff;
+  border:0;border-radius:13px;padding:13px;font:inherit;font-weight:700;
+  cursor:pointer;transition:all .2s;position:relative;
+  box-shadow:0 10px 24px rgba(240,138,74,.35),inset 0 1px 0 rgba(255,255,255,.3);
+}
+.login button:hover{transform:translateY(-1px);box-shadow:0 14px 30px rgba(240,138,74,.45)}
+.err{color:var(--bad);font-size:12px;min-height:18px;text-align:center;position:relative}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1100px){
+  .c8,.c7,.c5,.c4,.c3{grid-column:span 12}
+  .c6{grid-column:span 12}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:760px){
+  header{gap:10px}
+  h1{font-size:18px}
+  .logo{width:46px;height:46px;font-size:22px}
+  .kpi b{font-size:24px}
+  .chart{height:260px}
+  .heat{min-width:600px}
+  .hw{overflow-x:auto;padding-bottom:6px}
+  .tools{width:100%;justify-content:space-between}
+  .seg{flex:1;min-width:0;overflow-x:auto}
+  .seg button{padding:7px 11px;font-size:11px}
+}
+@media(max-width:480px){
+  .kpis{grid-template-columns:1fr}
+  .br{grid-template-columns:minmax(70px,110px) 1fr 55px;gap:8px}
+  .card{padding:16px}
+  .ib{width:40px;height:40px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ===== پولیش حرفه‌ای ===== */
+header{position:sticky;top:0;z-index:20;background:rgba(11,13,18,.97);padding:12px 0;margin:-12px 0 16px;border-bottom:1px solid var(--line)}
+.kpi b{font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.card{transition:border-color .2s}.card:hover{border-color:rgba(240,138,74,.28)}
+.ld .kpi b{display:block;width:60%;min-height:34px;color:transparent;border-radius:8px;background:linear-gradient(90deg,rgba(255,255,255,.04),rgba(255,255,255,.1),rgba(255,255,255,.04));background-size:200% 100%;animation:sk 1.2s infinite}
+.ld .chart,.ld .chart-sm,.ld .feed{opacity:.35}
+@keyframes sk{to{background-position:-200% 0}}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="ld">
+
+<div class="login" id="login">
+  <form id="lf">
+    <div class="logo">☕</div>
+    <h2>ورود به داشبورد</h2>
+    <div class="sub">رمز داشبورد را وارد کنید</div>
+    <input id="tk" type="password" autocomplete="current-password" placeholder="••••••••">
+    <div class="err" id="le"></div>
+    <button>ورود به داشبورد</button>
+  </form>
+</div>
+
+<div class="wrap">
+  <header>
+    <div class="hl">
+      <div class="logo">☕</div>
+      <div>
+        <h1>داشبورد لحظه‌ای کافه</h1>
+        <div class="sub" id="today">—</div>
+      </div>
+    </div>
+    <div class="tools">
+      <div class="seg" id="range">
+        <button data-r="1">امروز</button>
+        <button data-r="7" class="on">۷ روز</button>
+        <button data-r="30">۳۰ روز</button>
+        <button data-r="90">۹۰ روز</button>
+      </div>
+      <button class="ib" id="snd" title="صدای سفارش جدید">🔔</button>
+      <button class="ib" id="out" title="خروج">⏻</button>
+      <div class="pill" id="conn"><span class="dot"></span><span id="upd">در حال اتصال…</span></div>
+    </div>
+  </header>
+
+  <section class="kpis">
+    <div class="card kpi">
+      <div class="kpi-top">
+        <div><div class="kpi-label">فروش امروز</div></div>
+        <div class="kpi-icon a">💰</div>
+      </div>
+      <b id="k1">—</b>
+      <small id="k1s"></small>
+    </div>
+    <div class="card kpi">
+      <div class="kpi-top">
+        <div><div class="kpi-label">سفارش‌های امروز</div></div>
+        <div class="kpi-icon b">🧾</div>
+      </div>
+      <b id="k2">—</b>
+      <small id="k2s"></small>
+    </div>
+    <div class="card kpi">
+      <div class="kpi-top">
+        <div><div class="kpi-label">میانگین هر سفارش</div></div>
+        <div class="kpi-icon c">📊</div>
+      </div>
+      <b id="k3">—</b>
+      <small id="k3s"></small>
+    </div>
+    <div class="card kpi">
+      <div class="kpi-top">
+        <div><div class="kpi-label">سفارش‌های باز</div></div>
+        <div class="kpi-icon d">⏳</div>
+      </div>
+      <b id="k4">—</b>
+      <small id="k4s"></small>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="card c8">
+      <h2 id="mt">روند فروش</h2>
+      <div class="chart"><canvas id="main"></canvas></div>
+    </div>
+    <div class="card c4">
+      <h2>سفارش‌های اخیر</h2>
+      <div class="feed" id="feed"></div>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="card c7">
+      <h2>ساعت‌های شلوغی</h2>
+      <div class="hw"><div class="heat" id="heat"></div></div>
+    </div>
+    <div class="card c5">
+      <h2>وضعیت سفارش‌ها</h2>
+      <div class="stack" id="stk"></div>
+      <div class="lg" id="stl"></div>
+      <h2 style="margin-top:22px">سهم دسته‌بندی‌ها</h2>
+      <div class="chart-sm"><canvas id="cat"></canvas></div>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="card c5">
+      <h2>پرفروش‌ترین محصولات</h2>
+      <div id="top"></div>
+    </div>
+    <div class="card c4">
+      <h2>میزها و محل‌های سفارش</h2>
+      <div id="src"></div>
+    </div>
+    <div class="card c3">
+      <h2>افزودنی‌های محبوب</h2>
+      <div id="opt"></div>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const API_URL = 'https://script.google.com/macros/s/AKfycbyinayxKentgaAE7jWwTy4OA36vMFKCYtah2Wc_27ju7Mt9tg8DvAW5HcU1rMj4PtBOBQ/exec';   // لینک /exec پروژه 03_dashboard
+const POLL_MS = 8000;
+const FULL_MS = 300000;
+const CANCEL = 'لغو شده', DONE = ['تکمیل‌شده', 'لغو شده'];
+const STC = {
+  'جدید':'#f08a4a',
+  'در انتظار':'#f5c562',
+  'در حال آماده‌سازی':'#6ab0f5',
+  'آماده تحویل':'#4dd49b',
+  'تکمیل‌شده':'#2f8f73',
+  'لغو شده':'#f16b6b'
+};
+const PAL = ['#f08a4a','#4dd49b','#6ab0f5','#f5c562','#b083f5','#f16b6b','#8aa'];
+
+const $ = id => document.getElementById(id);
+const fa = n => Number(n || 0).toLocaleString('fa-IR');
+const money = n => fa(Math.round(n));
+const short = n => n >= 1e6 ? fa(+(n / 1e6).toFixed(1)) + ' م' : n >= 1e3 ? fa(Math.round(n / 1e3)) + ' هـ' : fa(n);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const jd = (d, o) => new Date(d + 'T12:00:00Z').toLocaleDateString('fa-IR-u-ca-persian', {timeZone:'UTC', ...o});
+const tm = t => new Date(t).toLocaleTimeString('fa-IR', {timeZone:'Asia/Tehran', hour:'2-digit', minute:'2-digit'});
+const dayKeys = (today, n) => Array.from({length:n}, (_, i) => new Date(new Date(today + 'T12:00:00Z') - (n - 1 - i) * 864e5).toISOString().slice(0, 10));
+const sum = (a, f) => a.reduce((t, x) => t + f(x), 0);
+
+const S = {data:null, range:+localStorage.dash_range || 7, sig:null, rows:null, seen:null, mute:localStorage.dash_mute === '1'};
+const CH = {};
+
+async function api(action, params = {}) {
+  const u = new URL(API_URL);
+  u.searchParams.set('action', action);
+  u.searchParams.set('token', localStorage.dash_token || '');
+  Object.entries(params).forEach(([k, v]) => u.searchParams.set(k, v));
+  const r = await fetch(u, {redirect:'follow'});
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.error || 'خطای ناشناخته');
+  return j.data;
+}
+
+async function load() {
+  const d = await api('dashboard', {days: Math.max(S.range, 2)});
+  const prev = S.seen;
+  S.data = d;
+  try { localStorage.dash_snap = JSON.stringify(d); } catch (_) {}
+  S.seen = new Set(d.orders.map(o => o.i));
+  const fresh = prev ? d.orders.filter(o => !prev.has(o.i)) : [];
+  render(new Set(fresh.map(o => o.i)));
+  if (fresh.length) notify(fresh);
+  setConn(true);
+}
+
+async function tick() {
+  if (document.hidden || !S.data) return;
+  try {
+    const p = await api('pulse');
+    if (p.sig !== S.sig || p.rows !== S.rows) { S.sig = p.sig; S.rows = p.rows; await load(); }
+    else setConn(true);
+  } catch (e) { fail(e); }
+}
+
+function setConn(ok) {
+  $('conn').classList.toggle('off', !ok);
+  $('upd').textContent = ok ? 'زنده · ' + new Date().toLocaleTimeString('fa-IR', {hour:'2-digit', minute:'2-digit', second:'2-digit'}) : 'قطع ارتباط';
+}
+function fail(e) {
+  setConn(false);
+  if (/رمز/.test(e.message)) { localStorage.removeItem('dash_token'); showLogin(e.message); }
+}
+
+function notify(list) {
+  const o = list[0];
+  const t = $('toast');
+  t.textContent = '🔔 سفارش جدید' + (o.m ? ' — میز ' + o.m : '') + ' · ' + money(o.v) + ' تومان' + (list.length > 1 ? ' (+' + fa(list.length - 1) + ')' : '');
+  t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 6000);
+  if (!S.mute) try {
+    const c = new (window.AudioContext || window.webkitAudioContext)(), g = c.createGain(); g.connect(c.destination);
+    [660, 880].forEach((f, i) => { const s = c.createOscillator(); s.frequency.value = f; s.connect(g); g.gain.setValueAtTime(.15, c.currentTime + i * .18); s.start(c.currentTime + i * .18); s.stop(c.currentTime + i * .18 + .15); });
+  } catch (_) {}
+}
+
+function chart(id, cfg) {
+  if (CH[id]) { CH[id].data = cfg.data; CH[id].options = cfg.options; CH[id].update(); }
+  else CH[id] = new Chart($(id), cfg);
+}
+
+function bars(el, rows, fmt) {
+  const mx = Math.max(1, ...rows.map(r => r.v));
+  $(el).innerHTML = rows.length ? rows.map(r => `<div class="br"><span title="${esc(r.n)}">${esc(r.n)}</span><div class="bar"><i style="width:${r.v / mx * 100}%"></i></div><em>${fmt(r)}</em></div>`).join('') : '<div class="empty">داده‌ای موجود نیست</div>';
+}
+
+function render(fresh) {
+  document.body.classList.remove('ld');
+  const D = S.data, ok = o => o.st !== CANCEL;
+  const keys = S.range === 1 ? [D.today] : dayKeys(D.today, S.range), ks = new Set(keys);
+  const yKey = dayKeys(D.today, 2)[0];
+  const O = D.orders.filter(o => ks.has(o.d)), OK = O.filter(ok);
+  const tdy = D.orders.filter(o => o.d === D.today && ok(o)), yst = D.orders.filter(o => o.d === yKey && ok(o));
+  const ids = new Set(OK.map(o => o.i)), L = D.lines.filter(l => ids.has(l.o));
+  const lbl = S.range === 1 ? 'امروز' : fa(S.range) + ' روز اخیر';
+
+  $('today').textContent = jd(D.today, {weekday:'long', year:'numeric', month:'long', day:'numeric'});
+
+  const tr = sum(tdy, o => o.v), yr = sum(yst, o => o.v);
+  const dlt = (a, b, invert = false) => {
+    if (!b) return '<span class="delta flat">— دیروز خالی</span>';
+    const pct = Math.round((a - b) / b * 100);
+    const cls = pct > 0 ? 'up' : pct < 0 ? 'down' : 'flat';
+    return `<span class="delta ${cls}">${pct > 0 ? '▲' : pct < 0 ? '▼' : '•'} ${fa(Math.abs(pct))}٪</span> نسبت به دیروز`;
+  };
+  $('k1').textContent = money(tr); $('k1s').innerHTML = dlt(tr, yr);
+  $('k2').textContent = fa(tdy.length); $('k2s').innerHTML = dlt(tdy.length, yst.length);
+  $('k3').textContent = tdy.length ? money(tr / tdy.length) : '—';
+  $('k3s').textContent = OK.length ? 'میانگین ' + lbl + ': ' + money(sum(OK, o => o.v) / OK.length) : '';
+  const open = D.orders.filter(o => o.d === D.today && !DONE.includes(o.st));
+  $('k4').textContent = fa(open.length);
+  $('k4s').textContent = 'فروش ' + lbl + ': ' + short(sum(OK, o => o.v)) + ' تومان';
+
+  let labels, rev, cnt;
+  if (S.range === 1) {
+    labels = Array.from({length:24}, (_, h) => fa(h)); rev = Array(24).fill(0); cnt = Array(24).fill(0);
+    OK.forEach(o => { rev[o.h] += o.v; cnt[o.h]++; });
+  } else {
+    labels = keys.map(k => jd(k, {month:'short', day:'numeric'}));
+    const m = {}; OK.forEach(o => { (m[o.d] ??= {r:0, n:0}); m[o.d].r += o.v; m[o.d].n++; });
+    rev = keys.map(k => m[k]?.r || 0); cnt = keys.map(k => m[k]?.n || 0);
+  }
+  $('mt').textContent = S.range === 1 ? 'فروش ساعت‌به‌ساعت امروز' : 'روند فروش — ' + lbl;
+
+  chart('main', {
+    data: {labels, datasets: [
+      {type:'bar', label:'فروش (تومان)', data:rev, backgroundColor:'rgba(240,138,74,.85)', hoverBackgroundColor:'#f08a4a', borderRadius:8, borderSkipped:false, yAxisID:'y', order:2},
+      {type:'line', label:'تعداد سفارش', data:cnt, borderColor:'#4dd49b', backgroundColor:'rgba(77,212,155,.1)', tension:.4, pointRadius:3, pointHoverRadius:5, pointBackgroundColor:'#4dd49b', pointBorderColor:'#0b0d12', pointBorderWidth:2, borderWidth:2.5, fill:true, yAxisID:'y1', order:1}
+    ]},
+    options: {
+      maintainAspectRatio:false, interaction:{mode:'index', intersect:false}, animation:{duration:500},
+      scales: {
+        x: {grid:{display:false}, ticks:{color:'#7a8494', font:{family:'Vazirmatn', size:11}, maxRotation:0, autoSkip:true, maxTicksLimit:12}},
+        y: {grid:{color:'rgba(255,255,255,.04)'}, border:{display:false}, ticks:{color:'#7a8494', font:{family:'Vazirmatn', size:11}, callback:v => short(v)}},
+        y1: {position:'right', grid:{drawOnChartArea:false}, border:{display:false}, ticks:{precision:0, color:'#7a8494', font:{family:'Vazirmatn', size:11}}, beginAtZero:true}
+      },
+      plugins: {
+        legend: {labels:{boxWidth:9, boxHeight:9, usePointStyle:true, pointStyle:'circle', font:{family:'Vazirmatn', size:11}, color:'#b8c2d1', padding:15}},
+        tooltip: {
+          backgroundColor:'rgba(22,26,36,.95)', borderColor:'rgba(255,255,255,.1)', borderWidth:1,
+          padding:12, cornerRadius:10, rtl:true,
+          titleFont:{family:'Vazirmatn', size:12, weight:'700'}, bodyFont:{family:'Vazirmatn', size:12},
+          callbacks:{label:c => c.dataset.label + ': ' + (c.datasetIndex ? fa(c.raw) : money(c.raw))}
+        }
+      }
+    }
+  });
+
+  const byO = {}; D.lines.forEach(l => (byO[l.o] ??= []).push(l));
+  $('feed').innerHTML = D.orders.slice(0, 14).map(o => {
+    const its = (byO[o.i] || []).map(l => fa(l.q) + '× ' + l.n).join('، ');
+    const c = STC[o.st] || '#8aa';
+    return `<div class="ord ${fresh.has(o.i) ? 'new' : ''}">
+      <div class="tb">${esc(o.m) || '—'}</div>
+      <div>
+        <b>${money(o.v)}</b> <span class="meta">تومان</span>
+        <small>${tm(o.t)} · ${esc(o.st)}</small>
+        <small title="${esc(its)}">${esc(its) || esc(o.c) || '—'}</small>
+      </div>
+      <span class="chip" style="background:${c}22;color:${c};border:1px solid ${c}44">${esc(o.st)}</span>
+    </div>`;
+  }).join('') || '<div class="empty">هنوز سفارشی ثبت نشده</div>';
+
+  const days = ['ش','ی','د','س','چ','پ','ج'], g = Array.from({length:7}, () => Array(24).fill(0));
+  OK.forEach(o => g[(new Date(o.d + 'T12:00:00Z').getUTCDay() + 1) % 7][o.h]++);
+  const gm = Math.max(1, ...g.flat());
+  let h = '<span></span>' + Array.from({length:24}, (_, i) => `<span class="hl">${i % 3 ? '' : fa(i)}</span>`).join('');
+  g.forEach((r, i) => {
+    h += `<span class="dl">${days[i]}</span>` + r.map((n, j) =>
+      `<div class="hc" title="${days[i]} ساعت ${fa(j)}: ${fa(n)} سفارش" style="opacity:${n ? .15 + .85 * n / gm : .06}"></div>`
+    ).join('');
+  });
+  $('heat').innerHTML = h;
+
+  const sc = {}; O.forEach(o => sc[o.st] = (sc[o.st] || 0) + 1);
+  const se = Object.entries(sc).sort((a, b) => b[1] - a[1]);
+  $('stk').innerHTML = se.map(([s, n]) => `<i style="flex:${n};background:${STC[s] || '#8aa'}"></i>`).join('');
+  $('stl').innerHTML = se.map(([s, n]) => `<span><i style="background:${STC[s] || '#8aa'}"></i>${esc(s)} ${fa(n)}</span>`).join('') || '<span>—</span>';
+
+  const cm = {}; L.forEach(l => cm[l.k || 'نامشخص'] = (cm[l.k || 'نامشخص'] || 0) + l.v);
+  const ce = Object.entries(cm).sort((a, b) => b[1] - a[1]);
+
+  chart('cat', {
+    type:'doughnut',
+    data: {labels:ce.map(e => e[0]), datasets:[{data:ce.map(e => e[1]), backgroundColor:PAL, borderColor:'#161a24', borderWidth:3, hoverOffset:6}]},
+    options: {
+      maintainAspectRatio:false, cutout:'68%',
+      plugins: {
+        legend: {position:'right', rtl:true, labels:{boxWidth:8, boxHeight:8, usePointStyle:true, pointStyle:'circle', font:{family:'Vazirmatn', size:11}, color:'#b8c2d1', padding:10}},
+        tooltip: {
+          backgroundColor:'rgba(22,26,36,.95)', borderColor:'rgba(255,255,255,.1)', borderWidth:1,
+          padding:12, cornerRadius:10, rtl:true,
+          titleFont:{family:'Vazirmatn', size:12, weight:'700'}, bodyFont:{family:'Vazirmatn', size:12},
+          callbacks:{label:c => c.label + ': ' + money(c.raw)}
+        }
+      }
+    }
+  });
+
+  const pm = {}; L.forEach(l => { (pm[l.n] ??= {n:l.n, q:0, r:0}); pm[l.n].q += l.q; pm[l.n].r += l.v; });
+  bars('top', Object.values(pm).sort((a, b) => b.q - a.q).slice(0, 8).map(p => ({n:p.n, v:p.q, r:p.r})), r => fa(r.v) + ' عدد');
+
+  const sn = {}; D.sources.forEach(s => sn[s.id] = s.title);
+  const sm = {}; OK.forEach(o => { const k = sn[o.s] || (o.m ? 'میز ' + o.m : 'نامشخص'); (sm[k] ??= {n:k, v:0, r:0}); sm[k].v++; sm[k].r += o.v; });
+  bars('src', Object.values(sm).sort((a, b) => b.v - a.v).slice(0, 7), r => fa(r.v) + ' سفارش');
+
+  const om = {}; L.forEach(l => l.s.forEach(([gr, op]) => { const k = op; (om[k] ??= {n:k, v:0}); om[k].v += l.q; }));
+  bars('opt', Object.values(om).sort((a, b) => b.v - a.v).slice(0, 7), r => fa(r.v));
+}
+
+function showLogin(msg) { $('le').textContent = msg || ''; $('login').classList.add('show'); }
+$('lf').onsubmit = async e => {
+  e.preventDefault(); localStorage.dash_token = $('tk').value.trim();
+  try { await start(); $('login').classList.remove('show'); } catch (er) { fail(er); showLogin(er.message); }
+};
+$('out').onclick = () => { localStorage.removeItem('dash_token'); localStorage.removeItem('dash_snap'); location.reload(); };
+$('snd').textContent = S.mute ? '🔕' : '🔔';
+$('snd').onclick = () => { S.mute = !S.mute; localStorage.dash_mute = S.mute ? 1 : 0; $('snd').textContent = S.mute ? '🔕' : '🔔'; };
+document.querySelectorAll('#range button').forEach(b => {
+  b.classList.toggle('on', +b.dataset.r === S.range);
+  b.onclick = async () => { S.range = +b.dataset.r; localStorage.dash_range = S.range; document.querySelectorAll('#range button').forEach(x => x.classList.toggle('on', x === b)); S.seen = null; try { await load(); } catch (e) { fail(e); } };
+});
+
+Chart.defaults.color = '#7a8494';
+Chart.defaults.font.family = 'Vazirmatn';
+
+async function start() {
+  if (!API_URL.startsWith('https://script.google.com/')) throw new Error('ابتدا آدرس Web App را در ثابت API_URL قرار دهید.');
+  const [p] = await Promise.all([api('pulse'), load()]); S.sig = p.sig; S.rows = p.rows;
+}
+(async () => {
+  if (!localStorage.dash_token) return showLogin();
+  try { const s = JSON.parse(localStorage.dash_snap || 'null'); if (s && s.days === Math.max(S.range, 2)) { S.data = s; S.seen = new Set(s.orders.map(o => o.i)); render(new Set()); } } catch (_) {}
+  try { await start(); } catch (e) { fail(e); if (!/رمز/.test(e.message)) $('upd').textContent = e.message; }
+})();
+setInterval(tick, POLL_MS);
+setInterval(() => { if (!document.hidden && S.data) load().catch(fail); }, FULL_MS);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
+</script>
+</body>
+</html>

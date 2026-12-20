@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>پنل مدیریت منوی کافه</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://lh3.googleusercontent.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1f6;
+  --bg-grad:linear-gradient(135deg,#e8edf5 0%,#f4f0ea 50%,#eef1f6 100%);
+  --surface:rgba(255,255,255,.9);
+  --surface-solid:#ffffff;
+  --surface2:rgba(255,255,255,.55);
+  --text:#2a2f3a;
+  --muted:#7a8494;
+  --line:rgba(255,255,255,.65);
+  --line-soft:rgba(180,190,205,.35);
+  --accent:#e87936;
+  --accent-soft:rgba(232,121,54,.14);
+  --accent2:rgba(232,121,54,.12);
+  --green:#239b69;
+  --greenbg:rgba(35,155,105,.13);
+  --red:#d84d4d;
+  --redbg:rgba(216,77,77,.13);
+  --shadow-soft:0 10px 30px rgba(60,80,110,.10), 0 2px 6px rgba(60,80,110,.05);
+  --shadow-inset:inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(180,190,205,.15);
+  --shadow-glow:0 8px 24px rgba(232,121,54,.22);
+  --radius:20px;
+  --blur:18px;
+}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{
+  margin:0;color:var(--text);font-family:Vazirmatn,sans-serif;font-size:14px;
+  background:var(--bg);
+  background-image:var(--bg-grad);
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(40% 35% at 15% 20%, rgba(232,121,54,.20), transparent 70%),
+    radial-gradient(38% 32% at 85% 15%, rgba(90,140,220,.18), transparent 70%),
+    radial-gradient(45% 40% at 80% 90%, rgba(35,155,105,.14), transparent 70%);
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;border:0;background:transparent;color:inherit}
+
+/* ===== APP SHELL ===== */
+.app{display:flex;min-height:100vh;gap:0}
+
+/* ===== SIDEBAR (Glass) ===== */
+.sidebar{
+  width:258px;flex-shrink:0;
+  padding:22px 14px;
+  display:flex;flex-direction:column;
+  background:rgba(255,255,255,.55);
+  border-inline-end:1px solid rgba(255,255,255,.7);
+  box-shadow:8px 0 40px rgba(60,80,110,.08);
+  position:relative;
+}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 10px 24px}
+.brand-mark{
+  width:44px;height:44px;border-radius:15px;
+  background:linear-gradient(135deg,#f6a76e,#e06428);
+  display:grid;place-items:center;font-size:22px;color:#fff;
+  box-shadow:0 8px 20px rgba(232,121,54,.35), inset 0 1px 0 rgba(255,255,255,.5);
+}
+.brand strong{display:block;font-size:15px;color:#2a2f3a}
+.brand small{color:#8a93a3}
+.nav-label{color:#98a1b0;font-size:11px;padding:14px 12px 8px;font-weight:600}
+.nav{display:grid;gap:4px}
+.nav button{
+  width:100%;text-align:right;color:#5d6675;
+  padding:11px 12px;border-radius:14px;
+  display:flex;align-items:center;gap:11px;
+  transition:all .22s ease;
+  background:transparent;border:1px solid transparent;
+  font-weight:500;
+}
+.nav button:hover{background:rgba(255,255,255,.75);color:#2a2f3a}
+.nav button.active{
+  background:linear-gradient(135deg,#fff,#fdf6f1);
+  color:#c4571f;font-weight:700;
+  border:1px solid rgba(232,121,54,.25);
+  box-shadow:0 6px 18px rgba(232,121,54,.15), inset 0 1px 0 #fff;
+}
+.nav .ico{width:22px;text-align:center;font-size:17px;opacity:.85;flex-shrink:0}
+.nav button.active .ico{opacity:1}
+.side-bottom{
+  margin-top:auto;padding:14px 12px;color:#98a1b0;font-size:11px;line-height:2;
+  border-top:1px solid rgba(255,255,255,.6);margin-inline:2px;
+}
+
+/* ===== MAIN ===== */
+.main{min-width:0;flex:1;padding:26px 30px 50px}
+
+/* ===== TOPBAR ===== */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
+.page-title h1{font-size:23px;margin:0 0 5px;color:#20242b;letter-spacing:-.2px}
+.page-title p{margin:0;color:var(--muted);font-size:12px}
+.top-actions{display:flex;gap:10px;align-items:center}
+.status-pill{
+  background:var(--greenbg);color:var(--green);
+  padding:8px 14px;border-radius:30px;font-size:12px;font-weight:600;
+  border:1px solid rgba(35,155,105,.2);
+}
+.status-pill.err{background:var(--redbg);color:var(--red);border-color:rgba(216,77,77,.25)}
+.mobile-menu{
+  display:none;background:var(--surface);border:1px solid var(--line);
+  border-radius:12px;padding:9px 12px;
+}
+
+/* ===== VIEWS ===== */
+.view{display:none;animation:fadeUp .3s ease}
+.view.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.grid{display:grid;gap:16px}
+
+/* ===== GLASS CARDS BASE ===== */
+.stat,.panel,.product-card,.category-card{
+  background:var(--surface);
+  border:1px solid rgba(255,255,255,.7);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow-soft), var(--shadow-inset);
+  position:relative;
+}
+.stat::before,.panel::before,.product-card::before,.category-card::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.5),transparent 40%);
+  opacity:.7;
+}
+
+/* ===== STATS ===== */
+.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:20px}
+.stat{padding:19px;overflow:hidden}
+.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;font-weight:500}
+.stat-icon{
+  width:40px;height:40px;border-radius:13px;
+  background:linear-gradient(135deg,rgba(232,121,54,.18),rgba(232,121,54,.08));
+  display:grid;place-items:center;font-size:18px;
+  border:1px solid rgba(232,121,54,.2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6);
+}
+.stat-icon .i{color:var(--accent)}
+.stat strong{display:block;font-size:27px;margin-top:12px;color:#20242b;font-weight:800;letter-spacing:-.5px}
+.stat small{color:var(--muted)}
+
+/* ===== PANELS ===== */
+.panel{padding:20px;margin-bottom:18px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px;position:relative;z-index:1}
+.panel-head h2{font-size:16px;margin:0;color:#20242b}
+.muted{color:var(--muted)}
+
+/* ===== BUTTONS (Soft) ===== */
+.btn{
+  border-radius:13px;padding:10px 16px;font-weight:600;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  transition:all .2s ease;border:1px solid transparent;
+  font-size:13px;white-space:nowrap;
+}
+.btn-primary{
+  background:linear-gradient(135deg,#f08a4a,#e06428);
+  color:#fff;
+  box-shadow:0 8px 20px rgba(232,121,54,.32), inset 0 1px 0 rgba(255,255,255,.35);
+}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 12px 26px rgba(232,121,54,.4), inset 0 1px 0 rgba(255,255,255,.35)}
+.btn-primary:active{transform:translateY(0)}
+.btn-light{
+  background:rgba(255,255,255,.65);color:#4a5364;
+  border-color:rgba(255,255,255,.9);
+  box-shadow:0 4px 12px rgba(60,80,110,.06), inset 0 1px 0 #fff;
+}
+.btn-light:hover{background:#fff;color:#20242b}
+.btn-danger{
+  background:linear-gradient(135deg,#f16a6a,#d84242);color:#fff;
+  box-shadow:0 6px 16px rgba(216,77,77,.28);
+}
+.btn-small{padding:7px 11px;font-size:12px;border-radius:10px}
+.top-actions .btn{padding:9px 12px}
+
+/* ===== TOOLBAR / FIELDS ===== */
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:17px;position:relative;z-index:1}
+.field{display:grid;gap:7px;margin-bottom:14px}
+.field label{font-size:12px;color:#606a78;font-weight:600}
+.field input,.field textarea,.field select,.search{
+  width:100%;border:1px solid rgba(255,255,255,.85);
+  background:rgba(255,255,255,.7);
+  border-radius:13px;padding:11px 13px;outline:none;color:var(--text);
+  transition:all .2s ease;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7), 0 2px 6px rgba(60,80,110,.04);
+}
+.field input:focus,.field textarea:focus,.field select:focus,.search:focus{
+  background:#fff;border-color:rgba(232,121,54,.5);
+  box-shadow:0 0 0 4px rgba(232,121,54,.12), inset 0 1px 0 #fff;
+}
+.field textarea{min-height:85px;resize:vertical}
+.search{width:min(280px,100%);padding:10px 14px}
+
+/* ===== TABLES (Glass) ===== */
+.table-wrap{
+  overflow:auto;border-radius:16px;
+  border:1px solid rgba(255,255,255,.7);
+  background:rgba(255,255,255,.35);
+}
+table{width:100%;border-collapse:collapse;white-space:nowrap}
+th,td{text-align:right;padding:13px 14px;border-bottom:1px solid rgba(180,190,205,.18);font-size:12px}
+th{color:var(--muted);font-weight:600;background:rgba(255,255,255,.5)}
+tbody tr:hover{background:rgba(255,255,255,.55)}
+tbody tr:last-child td{border-bottom:0}
+
+/* ===== BADGES ===== */
+.badge{
+  display:inline-flex;padding:5px 10px;border-radius:30px;font-size:11px;font-weight:600;
+  background:rgba(255,255,255,.7);color:#68717d;
+  border:1px solid rgba(255,255,255,.9);
+}
+.badge.green{background:var(--greenbg);color:var(--green);border-color:rgba(35,155,105,.2)}
+.badge.red{background:var(--redbg);color:var(--red);border-color:rgba(216,77,77,.2)}
+.badge.orange{background:var(--accent-soft);color:#c45d25;border-color:rgba(232,121,54,.25)}
+
+/* ===== ACTIONS ===== */
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.icon-btn{
+  width:32px;height:32px;border-radius:10px;
+  background:rgba(255,255,255,.7);color:#606a78;
+  display:inline-grid;place-items:center;
+  border:1px solid rgba(255,255,255,.9);
+  transition:all .2s ease;
+  box-shadow:0 2px 6px rgba(60,80,110,.05), inset 0 1px 0 #fff;
+}
+.icon-btn:hover{background:var(--accent2);color:var(--accent);border-color:rgba(232,121,54,.3);transform:translateY(-1px)}
+.icon-btn.off{opacity:.4}
+
+/* ===== PRODUCT CARDS ===== */
+.cards{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;align-items:stretch}
+.product-card{overflow:hidden;display:flex;flex-direction:column;min-width:0;position:relative;transition:transform .2s ease,box-shadow .2s ease}
+.product-card:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(60,80,110,.14), var(--shadow-inset)}
+.product-card.is-off{opacity:.62}
+.product-image{
+  height:150px;min-height:150px;max-height:150px;
+  background:linear-gradient(135deg,#eef1f6,#e4e9f2);
+  display:grid;place-items:center;position:relative;overflow:hidden;flex-shrink:0;
+}
+.product-image img{
+  position:absolute;inset:0;width:100%;height:100%;
+  max-width:100%;max-height:100%;
+  object-fit:cover;object-position:center;
+  display:block;transition:transform .35s ease;
+}
+.product-card:hover .product-image img{transform:scale(1.05)}
+.product-image .placeholder{font-size:40px;color:#b3bac4;filter:grayscale(.2)}
+.product-info{padding:14px;display:flex;flex-direction:column;flex:1;min-width:0;overflow:hidden;position:relative;z-index:1}
+.product-title{display:flex;justify-content:space-between;gap:8px;align-items:start;flex-wrap:wrap;min-width:0}
+.product-title strong{font-size:14px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;color:#20242b}
+.price{
+  font-weight:800;white-space:nowrap;flex-shrink:0;
+  background:linear-gradient(135deg,#f08a4a,#d85f28);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.product-info p{color:var(--muted);font-size:11px;line-height:1.9;height:40px;overflow:hidden;margin:8px 0}
+.product-meta{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  border-top:1px solid rgba(180,190,205,.2);
+  padding-top:11px;margin-top:auto;flex-wrap:wrap;min-width:0;
+}
+.product-meta .actions{flex-shrink:0}
+
+/* ===== RIBBON ===== */
+.ribbon{
+  position:absolute;top:10px;right:10px;z-index:2;
+  background:rgba(255,255,255,.92);
+  color:#c7652e;font-size:11px;font-weight:700;
+  padding:5px 10px;border-radius:20px;
+  display:flex;gap:4px;align-items:center;
+  box-shadow:0 4px 12px rgba(0,0,0,.1), inset 0 1px 0 #fff;
+  border:1px solid rgba(255,255,255,.9);
+}
+.ribbon .i{width:12px;height:12px;fill:currentColor}
+
+/* ===== CATEGORY CARDS ===== */
+.category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.category-card{padding:17px;display:flex;gap:12px;align-items:center;min-width:0;transition:all .22s ease}
+.category-card:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(60,80,110,.13), var(--shadow-inset)}
+.category-icon{
+  width:46px;height:46px;flex-shrink:0;
+  background:linear-gradient(135deg,rgba(232,121,54,.18),rgba(232,121,54,.06));
+  border-radius:14px;display:grid;place-items:center;font-size:21px;
+  border:1px solid rgba(232,121,54,.18);
+}
+.category-card strong{display:block;color:#20242b}
+.category-card small{color:var(--muted)}
+.category-card .actions{margin-right:auto}
+
+/* ===== EMPTY ===== */
+.empty{padding:45px 15px;text-align:center;color:var(--muted)}
+.empty b{display:block;font-size:32px;margin-bottom:8px;opacity:.7}
+
+/* ===== MODALS (Glass) ===== */
+.modal-backdrop{
+  display:none;position:fixed;inset:0;
+  background:rgba(20,25,32,.35);
+  z-index:20;align-items:center;justify-content:center;padding:18px;
+  animation:fadeIn .2s ease;
+}
+.modal-backdrop.show{display:flex}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal{
+  background:rgba(255,255,255,.98);
+  border:1px solid rgba(255,255,255,.9);
+  width:min(650px,100%);max-height:92vh;overflow:auto;
+  border-radius:22px;padding:24px;
+  box-shadow:0 30px 80px rgba(20,30,50,.25), inset 0 1px 0 #fff;
+  animation:popIn .25s cubic-bezier(.2,.9,.3,1.2);
+}
+@keyframes popIn{from{opacity:0;transform:scale(.96) translateY(8px)}to{opacity:1;transform:none}}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.modal-head h3{margin:0;font-size:17px;color:#20242b}
+.close{
+  background:rgba(255,255,255,.7);width:36px;height:36px;border-radius:11px;
+  border:1px solid rgba(255,255,255,.9);transition:all .2s;
+  display:grid;place-items:center;
+}
+.close:hover{background:#fff;transform:rotate(90deg)}
+
+/* ===== FORMS ===== */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 13px}
+.span-2{grid-column:span 2}
+.check-row{
+  display:flex;align-items:center;gap:9px;margin:8px 0 15px;
+  color:#596270;font-size:12px;cursor:pointer;
+}
+.check-row input{accent-color:var(--accent);width:16px;height:16px;cursor:pointer}
+.upload-box{border:1px dashed rgba(180,190,205,.5);border-radius:14px;padding:15px;display:flex;align-items:center;gap:13px;background:rgba(255,255,255,.4)}
+.upload-preview{
+  width:75px;height:65px;background:rgba(255,255,255,.6);
+  border-radius:11px;overflow:hidden;display:grid;place-items:center;font-size:22px;
+  position:relative;border:1px solid rgba(255,255,255,.9);
+}
+.upload-preview img{position:absolute;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:cover;display:block}
+.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}
+.option-row{display:grid;grid-template-columns:1fr 120px 36px;gap:8px;margin:8px 0}
+
+/* ===== TOAST ===== */
+.toast{
+  position:fixed;bottom:22px;left:22px;
+  background:rgba(37,43,52,.92);
+  color:#fff;padding:13px 20px;border-radius:14px;
+  box-shadow:0 14px 40px rgba(0,0,0,.25);
+  z-index:50;display:none;max-width:calc(100% - 44px);
+  border:1px solid rgba(255,255,255,.15);
+  font-weight:500;
+}
+.toast.show{display:block;animation:slideUp .3s ease}
+@keyframes slideUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+.loading{opacity:.55;pointer-events:none}
+.order-status{min-width:125px}
+.footer-note{color:var(--muted);font-size:11px;text-align:center;padding:18px}
+
+/* ===== SPLIT / BARS ===== */
+.split{display:grid;grid-template-columns:1fr 2fr;gap:16px;margin-bottom:20px}
+.bar-row{display:grid;grid-template-columns:130px 1fr 34px;gap:10px;align-items:center;margin:11px 0;font-size:12px}
+.bar{height:9px;background:rgba(180,190,205,.2);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#f6a76e,#e06428);border-radius:9px;transition:width .6s ease}
+.bar-row b{text-align:left;color:#20242b}
+
+/* ===== SWITCH (Soft) ===== */
+.switch{position:relative;display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-size:11px;color:var(--muted);flex-shrink:0}
+.switch input{display:none}
+.switch i{
+  width:36px;height:21px;background:rgba(180,190,205,.5);
+  border-radius:20px;position:relative;transition:.25s;flex-shrink:0;
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.08);
+}
+.switch i:after{
+  content:"";position:absolute;top:2px;right:2px;
+  width:17px;height:17px;border-radius:50%;background:#fff;
+  transition:.25s;box-shadow:0 2px 5px rgba(0,0,0,.15);
+}
+.switch input:checked+i{background:linear-gradient(135deg,#34b47d,#1d8a5c)}
+.switch input:checked+i:after{right:17px}
+
+/* ===== ICON PICKER ===== */
+.icon-field{display:flex;gap:8px}
+.icon-field input{flex:1}
+.icon-btn-big{
+  width:48px;height:46px;border-radius:13px;
+  background:linear-gradient(135deg,rgba(232,121,54,.15),rgba(232,121,54,.06));
+  border:1px solid rgba(232,121,54,.2);
+  font-size:23px;flex-shrink:0;transition:all .2s;
+}
+.icon-btn-big:hover{border-color:var(--accent);transform:scale(1.05)}
+.icon-modal{width:min(560px,100%)}
+.icon-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.icon-tabs button{
+  background:rgba(255,255,255,.65);color:var(--text);
+  padding:6px 13px;border-radius:20px;font-size:12px;
+  border:1px solid rgba(255,255,255,.9);transition:all .2s;
+}
+.icon-tabs button.active{background:linear-gradient(135deg,#f08a4a,#e06428);color:#fff;border-color:transparent;box-shadow:0 6px 16px rgba(232,121,54,.3)}
+.icon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px;max-height:300px;overflow:auto;padding:2px}
+.icon-grid button{
+  height:52px;font-size:25px;border-radius:13px;
+  background:rgba(255,255,255,.6);
+  border:1px solid rgba(255,255,255,.9);
+  transition:all .18s;
+}
+.icon-grid button:hover{background:var(--accent2);outline:2px solid var(--accent);transform:scale(1.06)}
+.icon-grid .none{grid-column:1/-1;text-align:center;color:var(--muted);padding:25px}
+
+/* ===== DROPZONE ===== */
+.dropzone{
+  border:2px dashed rgba(180,190,205,.45);
+  border-radius:16px;padding:14px;
+  display:flex;align-items:center;gap:14px;
+  background:rgba(255,255,255,.4);
+  cursor:pointer;transition:all .22s;overflow:hidden;
+}
+.dropzone.drag{border-color:var(--accent);background:var(--accent2)}
+.dropzone .upload-preview{width:92px;height:80px;font-size:30px;flex-shrink:0}
+.dz-text{display:grid;gap:5px;flex:1;min-width:0}
+.dz-text strong{font-size:12px;color:#4a5364}
+.dz-actions{display:flex;gap:6px;margin-top:3px;flex-wrap:wrap}
+
+/* ===== CHIPS ===== */
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{cursor:pointer}
+.chip input{display:none}
+.chip span{
+  display:inline-block;padding:7px 14px;border-radius:30px;
+  background:rgba(255,255,255,.65);
+  font-size:12px;border:1px solid rgba(255,255,255,.9);
+  transition:all .2s;color:#4a5364;
+}
+.chip input:checked+span{
+  background:linear-gradient(135deg,rgba(232,121,54,.18),rgba(232,121,54,.08));
+  color:var(--accent);border-color:rgba(232,121,54,.5);font-weight:600;
+  box-shadow:0 4px 12px rgba(232,121,54,.15);
+}
+.option-row{grid-template-columns:1fr 110px auto 36px!important;align-items:center}
+
+/* ===== LOGIN (Glass) ===== */
+.login{
+  display:none;position:fixed;inset:0;
+  background:linear-gradient(135deg,#1b1f26,#4a2f1d);
+  z-index:100;align-items:center;justify-content:center;padding:18px;
+}
+.login.show{display:flex}
+.login::before{
+  content:"";position:absolute;inset:-20%;
+  background:
+    radial-gradient(40% 35% at 20% 30%, rgba(232,121,54,.35), transparent 70%),
+    radial-gradient(38% 32% at 80% 70%, rgba(90,140,220,.3), transparent 70%);
+  pointer-events:none;
+}
+.login-card{
+  position:relative;
+  background:rgba(255,255,255,.9);
+  border:1px solid rgba(255,255,255,.9);
+  width:min(390px,100%);border-radius:24px;padding:32px 28px;
+  box-shadow:0 40px 100px rgba(0,0,0,.4), inset 0 1px 0 #fff;
+  text-align:center;
+}
+.login-card .brand-mark{margin:0 auto 14px;width:58px;height:58px;font-size:28px}
+.login-card h2{margin:0 0 4px;font-size:20px;color:#20242b}
+.login-card p{margin:0 0 22px;color:var(--muted);font-size:12px}
+.login-card .field{text-align:right}
+.login-err{color:var(--red);font-size:12px;min-height:18px;margin:6px 0}
+
+/* ===== DARK THEME (Glass) ===== */
+[data-theme=dark]{
+  --bg:#0f1218;
+  --bg-grad:linear-gradient(135deg,#0d1015 0%,#151a22 50%,#0f1218 100%);
+  --surface:rgba(30,36,46,.65);
+  --surface-solid:#1c2027;
+  --surface2:rgba(40,48,60,.55);
+  --text:#e9ecf1;
+  --muted:#8f99a8;
+  --line:rgba(255,255,255,.08);
+  --line-soft:rgba(255,255,255,.06);
+  --accent:#f08a4a;
+  --accent-soft:rgba(240,138,74,.16);
+  --accent2:rgba(240,138,74,.12);
+  --greenbg:rgba(35,155,105,.18);
+  --redbg:rgba(216,77,77,.18);
+  --shadow-soft:0 10px 30px rgba(0,0,0,.4), 0 2px 6px rgba(0,0,0,.2);
+  --shadow-inset:inset 0 1px 0 rgba(255,255,255,.06), inset 0 -1px 0 rgba(0,0,0,.3);
+}
+[data-theme=dark] body{color:var(--text)}
+[data-theme=dark] body::before{
+  background:
+    radial-gradient(40% 35% at 15% 20%, rgba(240,138,74,.18), transparent 70%),
+    radial-gradient(38% 32% at 85% 15%, rgba(90,140,220,.16), transparent 70%),
+    radial-gradient(45% 40% at 80% 90%, rgba(35,155,105,.12), transparent 70%);
+}
+[data-theme=dark] .sidebar{background:rgba(20,24,30,.7);border-inline-end-color:rgba(255,255,255,.06)}
+[data-theme=dark] .brand strong{color:#e9ecf1}
+[data-theme=dark] .nav button{color:#98a2b1}
+[data-theme=dark] .nav button:hover{background:rgba(255,255,255,.06);color:#fff}
+[data-theme=dark] .nav button.active{
+  background:linear-gradient(135deg,rgba(240,138,74,.15),rgba(240,138,74,.05));
+  color:#f5a672;border-color:rgba(240,138,74,.3);
+  box-shadow:0 6px 18px rgba(240,138,74,.15);
+}
+[data-theme=dark] .page-title h1,
+[data-theme=dark] .stat strong,
+[data-theme=dark] .panel-head h2,
+[data-theme=dark] .product-title strong,
+[data-theme=dark] .bar-row b,
+[data-theme=dark] .modal-head h3,
+[data-theme=dark] .login-card h2{color:#e9ecf1}
+[data-theme=dark] .stat,.panel,.product-card,.category-card{border-color:rgba(255,255,255,.08)}
+[data-theme=dark] .stat::before,.panel::before,.product-card::before,.category-card::before{
+  background:linear-gradient(180deg,rgba(255,255,255,.06),transparent 40%);opacity:1;
+}
+[data-theme=dark] .btn-light{background:rgba(255,255,255,.06);color:#c8d0dd;border-color:rgba(255,255,255,.1);box-shadow:none}
+[data-theme=dark] .btn-light:hover{background:rgba(255,255,255,.1);color:#fff}
+[data-theme=dark] .field input,[data-theme=dark] .field textarea,[data-theme=dark] .field select,[data-theme=dark] .search{
+  background:rgba(20,24,30,.6);border-color:rgba(255,255,255,.1);color:#e9ecf1;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+}
+[data-theme=dark] .field input:focus,[data-theme=dark] .field textarea:focus,[data-theme=dark] .field select:focus,[data-theme=dark] .search:focus{
+  background:rgba(20,24,30,.85);border-color:rgba(240,138,74,.5);
+  box-shadow:0 0 0 4px rgba(240,138,74,.12);
+}
+[data-theme=dark] .table-wrap{background:rgba(20,24,30,.4);border-color:rgba(255,255,255,.08)}
+[data-theme=dark] th{background:rgba(255,255,255,.04);color:#8f99a8}
+[data-theme=dark] tbody tr:hover{background:rgba(255,255,255,.04)}
+[data-theme=dark] th,[data-theme=dark] td{border-bottom-color:rgba(255,255,255,.06)}
+[data-theme=dark] .icon-btn{background:rgba(255,255,255,.06);color:#b8c2d0;border-color:rgba(255,255,255,.1);box-shadow:none}
+[data-theme=dark] .icon-btn:hover{background:rgba(240,138,74,.15);color:#f5a672;border-color:rgba(240,138,74,.3)}
+[data-theme=dark] .modal{background:rgba(28,32,40,.9);border-color:rgba(255,255,255,.1)}
+[data-theme=dark] .close{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)}
+[data-theme=dark] .close:hover{background:rgba(255,255,255,.12)}
+[data-theme=dark] .product-image{background:linear-gradient(135deg,#1a1f28,#242b36)}
+[data-theme=dark] .product-image .placeholder{color:#5a6370}
+[data-theme=dark] .category-icon{background:linear-gradient(135deg,rgba(240,138,74,.2),rgba(240,138,74,.05));border-color:rgba(240,138,74,.2)}
+[data-theme=dark] .upload-preview,[data-theme=dark] .upload-box{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)}
+[data-theme=dark] .dropzone{background:rgba(20,24,30,.5);border-color:rgba(255,255,255,.1)}
+[data-theme=dark] .dropzone.drag{background:rgba(240,138,74,.1);border-color:rgba(240,138,74,.5)}
+[data-theme=dark] .dz-text strong{color:#c8d0dd}
+[data-theme=dark] .chip span{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1);color:#b8c2d0}
+[data-theme=dark] .chip input:checked+span{background:rgba(240,138,74,.18);color:#f5a672;border-color:rgba(240,138,74,.5)}
+[data-theme=dark] .switch i{background:rgba(255,255,255,.12)}
+[data-theme=dark] .bar{background:rgba(255,255,255,.08)}
+[data-theme=dark] .icon-tabs button{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1);color:#c8d0dd}
+[data-theme=dark] .icon-grid button{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.08)}
+[data-theme=dark] .icon-btn-big{background:rgba(240,138,74,.12);border-color:rgba(240,138,74,.25)}
+[data-theme=dark] .badge{background:rgba(255,255,255,.06);color:#b8c2d0;border-color:rgba(255,255,255,.1)}
+[data-theme=dark] .badge.green{background:rgba(35,155,105,.2);color:#4dd49b;border-color:rgba(35,155,105,.3)}
+[data-theme=dark] .badge.red{background:rgba(216,77,77,.2);color:#f08585;border-color:rgba(216,77,77,.3)}
+[data-theme=dark] .badge.orange{background:rgba(240,138,74,.18);color:#f5a672;border-color:rgba(240,138,74,.3)}
+[data-theme=dark] .login-card{background:rgba(28,32,40,.9);border-color:rgba(255,255,255,.1)}
+[data-theme=dark] .status-pill{background:rgba(35,155,105,.2);border-color:rgba(35,155,105,.3)}
+[data-theme=dark] .status-pill.err{background:rgba(216,77,77,.2);border-color:rgba(216,77,77,.3)}
+[data-theme=dark] .ribbon{background:rgba(28,32,40,.92);color:#f5a672;border-color:rgba(255,255,255,.1)}
+[data-theme=dark] .mobile-menu{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1);color:#e9ecf1}
+
+/* ===== ICONS ===== */
+.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;flex-shrink:0}
+.btn .i{width:16px;height:16px}
+.icon-btn .i{width:16px;height:16px}
+.nav .ico .i{width:19px;height:19px}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1050px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .cards,.category-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:760px){
+  .sidebar{
+    position:fixed;z-index:30;right:-280px;top:0;bottom:0;
+    transition:right .3s cubic-bezier(.2,.9,.3,1);
+    width:258px;
+    box-shadow:-10px 0 40px rgba(0,0,0,.15);
+  }
+  .sidebar.open{right:0}
+  .main{padding:18px 14px 34px}
+  .mobile-menu{display:block}
+  .topbar{align-items:flex-start}
+  .top-actions .status-pill{display:none}
+  .page-title h1{font-size:19px}
+  .cards,.category-grid{grid-template-columns:1fr 1fr}
+  .panel{padding:15px}
+  .stats{gap:10px}
+  .stat{padding:15px}
+  .stat strong{font-size:23px}
+  .product-image{height:130px;min-height:130px;max-height:130px}
+  .split{grid-template-columns:1fr}
+  .bar-row{grid-template-columns:90px 1fr 30px}
+  .dropzone{flex-direction:column;text-align:center}
+  .modal{padding:18px;border-radius:18px}
+  .form-grid{grid-template-columns:1fr;gap:0}
+  .span-2{grid-column:auto}
+}
+@media(max-width:480px){
+  .cards,.category-grid{grid-template-columns:1fr}
+  .topbar{gap:8px}
+  .toolbar .search{width:100%}
+  .stats{grid-template-columns:1fr 1fr}
+  .product-image{height:170px;min-height:170px;max-height:170px}
+  .modal-actions{flex-direction:column-reverse}
+  .modal-actions .btn{width:100%}
+}
+#offerBox[hidden]{display:none}
+.club-card{border:1px solid var(--line-soft);border-radius:16px;padding:14px 16px;margin-bottom:12px;display:grid;gap:8px}
+.club-card h3{margin:0;font-size:16px}.club-card p{margin:0;line-height:1.9}
+
+/* ---- ماژول‌ها ---- */
+.demo-pop{position:fixed;inset:0;z-index:300;display:none;flex-direction:column;background:#0b0e14}
+.demo-pop.show{display:flex}
+.demo-bar{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 8px) 14px 8px;background:#1b212b;color:#fff;font-size:14px}
+.demo-bar strong{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.demo-bar a,.demo-bar button{color:#fff;border:1px solid #fff4;background:transparent;border-radius:10px;padding:6px 14px;font:inherit;cursor:pointer;text-decoration:none;white-space:nowrap}
+.demo-bar button.x{background:#e0652a;border-color:#e0652a;font-weight:700}
+.demo-pop iframe{flex:1;width:100%;border:0;background:#fff}
+.demo-hint{padding:5px 14px calc(env(safe-area-inset-bottom,0px) + 5px);background:#1b212b;color:#aab3c2;font-size:12px}
+.mod-lock{margin-inline-start:auto;font-size:12px;opacity:.8}
+.lock-card{display:grid;gap:12px;justify-items:start;padding:8px 2px}
+.lock-card .big{font-size:34px}
+.lock-card p{margin:0;line-height:1.9;color:var(--muted,#6b7280);white-space:pre-line}
+.lock-card textarea{width:100%;min-height:70px}
+.mod-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.req-note{padding:10px 14px;border-radius:12px;background:var(--accent-soft);font-size:13px}
+/* ---- Permissions ---- */
+.perm-chip{display:none;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;font-size:11px;font-weight:600;background:var(--accent-soft);color:#c45d25;border:1px solid rgba(232,121,54,.25);white-space:nowrap}
+.perm-chip.show{display:inline-flex}
+.perm-chip.full,.perm-chip.off{background:var(--redbg);color:var(--red);border-color:rgba(216,77,77,.25)}
+.perm-wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.btn.perm-locked{opacity:.5;filter:grayscale(.6);cursor:not-allowed}
+[data-theme=dark] .perm-chip{background:rgba(240,138,74,.18);color:#f5a672;border-color:rgba(240,138,74,.3)}
+[data-theme=dark] .perm-chip.full,[data-theme=dark] .perm-chip.off{background:rgba(216,77,77,.2);color:#f08585;border-color:rgba(216,77,77,.3)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+<symbol id="i-coffee" viewBox="0 0 24 24"><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v2M12 3v2"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+<symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.5 7-11a7 7 0 0 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3z"/></symbol>
+</svg>
+
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-mark">☕</div><div><strong>ایراندخت</strong><small>پنل مدیریت منو</small></div></div>
+  <div class="nav-label">مدیریت کافه</div>
+  <nav class="nav">
+    <button class="active" data-view="dashboard"><span class="ico"><svg class="i"><use href="#i-dashboard"/></svg></span>داشبورد</button>
+    <button data-view="categories"><span class="ico"><svg class="i"><use href="#i-layers"/></svg></span>دسته‌بندی‌ها</button>
+    <button data-view="products"><span class="ico"><svg class="i"><use href="#i-coffee"/></svg></span>محصولات و آیتم‌ها</button>
+    <button data-view="options"><span class="ico"><svg class="i"><use href="#i-sliders"/></svg></span>گروه‌ها و افزودنی‌ها</button>
+    <button data-view="orders"><span class="ico"><svg class="i"><use href="#i-receipt"/></svg></span>سفارش‌ها</button>
+  </nav>
+  <div class="nav-label">تنظیمات</div>
+  <nav class="nav">
+    <button data-view="sources"><span class="ico"><svg class="i"><use href="#i-pin"/></svg></span>محل‌های سفارش</button>
+    <button data-view="settings"><span class="ico"><svg class="i"><use href="#i-star"/></svg></span>ساخت بنر</button>
+    <button data-view="club"><span class="ico"><svg class="i"><use href="#i-star"/></svg></span>باشگاه مشتریان</button>
+  </nav>
+  <div class="nav-label" id="modLabel" hidden>ماژول‌ها و خدمات</div>
+  <nav class="nav" id="modNav"></nav>
+  <div class="side-bottom">سامانه مدیریت محتوای منوی دیجیتال<br>نسخه ۳.۰</div>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:12px">
+      <button class="mobile-menu" id="mobileMenu"><svg class="i"><use href="#i-menu"/></svg></button>
+      <div class="page-title"><h1 id="pageTitle">داشبورد</h1><p id="pageSubtitle">نمای کلی وضعیت منوی کافه</p></div>
+    </div>
+    <div class="top-actions">
+      <span class="status-pill" id="connPill">● در حال اتصال</span>
+      <button class="btn btn-light" id="refreshBtn" title="بروزرسانی"><svg class="i"><use href="#i-refresh"/></svg></button>
+      <button class="btn btn-light" id="themeBtn" title="تم"><svg class="i"><use href="#i-moon"/></svg></button>
+      <button class="btn btn-light" id="logoutBtn" title="خروج"><svg class="i"><use href="#i-logout"/></svg></button>
+    </div>
+  </header>
+
+  <!-- DASHBOARD -->
+  <section class="view active" id="view-dashboard">
+    <div class="grid stats" id="stats">
+      <div class="stat"><div class="stat-top"><span>دسته‌بندی‌ها</span><span class="stat-icon"><svg class="i"><use href="#i-layers"/></svg></span></div><strong id="statCategories">—</strong><small>دسته‌بندی ثبت‌شده</small></div>
+      <div class="stat"><div class="stat-top"><span>کل محصولات</span><span class="stat-icon"><svg class="i"><use href="#i-coffee"/></svg></span></div><strong id="statProducts">—</strong><small>آیتم در منو</small></div>
+      <div class="stat"><div class="stat-top"><span>محصولات موجود</span><span class="stat-icon"><svg class="i"><use href="#i-check"/></svg></span></div><strong id="statAvailable">—</strong><small>قابل سفارش</small></div>
+      <div class="stat"><div class="stat-top"><span>سفارش‌های در انتظار</span><span class="stat-icon"><svg class="i"><use href="#i-receipt"/></svg></span></div><strong id="statPending">—</strong><small>نیازمند بررسی</small></div>
+    </div>
+    <div class="split">
+      <div class="grid" style="gap:16px">
+        <div class="stat"><div class="stat-top"><span>سفارش‌های امروز</span><span class="stat-icon"><svg class="i"><use href="#i-receipt"/></svg></span></div><strong id="statToday">—</strong><small>ثبت‌شده در امروز</small></div>
+        <div class="stat"><div class="stat-top"><span>فروش امروز</span><span class="stat-icon"><svg class="i"><use href="#i-check"/></svg></span></div><strong id="statRevenue" style="font-size:21px">—</strong><small>بدون لغوشده</small></div>
+      </div>
+      <div class="panel" style="margin:0"><div class="panel-head"><h2>وضعیت سفارش‌ها</h2></div><div id="statusBars"></div></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>آخرین سفارش‌ها</h2><button class="btn btn-light btn-small" onclick="navigate('orders')">مشاهده همه ←</button></div>
+      <div class="table-wrap"><table><thead><tr><th>کد پیگیری</th><th>مشتری</th><th>تاریخ</th><th>مبلغ نهایی</th><th>وضعیت</th></tr></thead><tbody id="recentOrders"></tbody></table></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>دسترسی سریع</h2></div>
+      <div class="toolbar">
+        <button class="btn btn-primary" data-perm="product" onclick="openProductModal()"><svg class="i"><use href="#i-plus"/></svg> افزودن محصول</button>
+        <button class="btn btn-light" data-perm="category" onclick="openCategoryModal()"><svg class="i"><use href="#i-plus"/></svg> دسته‌بندی جدید</button>
+        <button class="btn btn-light" onclick="navigate('options')">مدیریت افزودنی‌ها</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="view" id="view-categories">
+    <div class="panel">
+      <div class="panel-head"><div><h2>دسته‌بندی‌های منو</h2><small class="muted">گروه‌بندی آیتم‌های قابل نمایش در منوی مشتری</small></div><div class="perm-wrap"><span class="perm-chip" data-perm-chip="category"></span><button class="btn btn-primary" data-perm="category" onclick="openCategoryModal()"><svg class="i"><use href="#i-plus"/></svg> دسته‌بندی جدید</button></div></div>
+      <div id="categoryList" class="grid category-grid"></div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="view" id="view-products">
+    <div class="panel">
+      <div class="panel-head"><div><h2>محصولات و آیتم‌ها</h2><small class="muted">مدیریت نام، قیمت، تصویر، توضیحات و موجودی</small></div><div class="perm-wrap"><span class="perm-chip" data-perm-chip="product"></span><button class="btn btn-primary" data-perm="product" onclick="openProductModal()"><svg class="i"><use href="#i-plus"/></svg> افزودن محصول</button></div></div>
+      <div class="toolbar">
+        <input class="search" id="productSearch" placeholder="جستجوی نام محصول...">
+        <select class="search" id="productCategory" style="width:210px"><option value="">همه دسته‌بندی‌ها</option></select>
+        <select class="search" id="productState" style="width:170px"><option value="">همه وضعیت‌ها</option><option value="available">موجود</option><option value="unavailable">ناموجود</option><option value="inactive">غیرفعال</option></select>
+      </div>
+      <div id="productList" class="grid cards"></div>
+    </div>
+  </section>
+
+  <!-- OPTIONS -->
+  <section class="view" id="view-options">
+    <div class="panel">
+      <div class="panel-head"><div><h2>گروه‌های انتخاب و افزودنی‌ها</h2><small class="muted">مانند سایز، نوع شیر، شات اضافه و طعم‌دهنده</small></div><div class="perm-wrap"><span class="perm-chip" data-perm-chip="optionGroup"></span><button class="btn btn-primary" data-perm="optionGroup" onclick="openOptionModal()"><svg class="i"><use href="#i-plus"/></svg> گروه جدید</button></div></div>
+      <div class="table-wrap"><table><thead><tr><th>عنوان گروه</th><th>نوع انتخاب</th><th>تعداد گزینه</th><th>اجباری</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody id="optionList"></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- ORDERS -->
+  <section class="view" id="view-orders">
+    <div class="panel">
+      <div class="panel-head"><div><h2>مدیریت سفارش‌ها</h2><small class="muted">مشاهده سفارش‌های ثبت‌شده و تغییر وضعیت</small></div><button class="btn btn-light" onclick="loadOrders(true)"><svg class="i"><use href="#i-refresh"/></svg> بروزرسانی</button></div>
+      <div class="toolbar"><select class="search" id="orderFilter" style="width:210px"><option value="">همه سفارش‌ها</option><option>جدید</option><option>در انتظار</option><option>در حال آماده‌سازی</option><option>آماده تحویل</option><option>تکمیل‌شده</option><option>لغو شده</option></select></div>
+      <div class="table-wrap"><table><thead><tr><th>کد پیگیری</th><th>مشتری</th><th>محل / میز</th><th>تاریخ</th><th>مبلغ</th><th>وضعیت سفارش</th><th>جزئیات</th></tr></thead><tbody id="orderList"></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+  <section class="view" id="view-sources">
+    <div class="panel">
+      <div class="panel-head"><div><h2>محل‌های سفارش</h2><small class="muted">میزها، سالن، بیرون‌بر و محل‌های ثبت سفارش</small></div><div class="perm-wrap"><span class="perm-chip" data-perm-chip="source"></span><button class="btn btn-primary" data-perm="source" onclick="openSourceModal()"><svg class="i"><use href="#i-plus"/></svg> محل جدید</button></div></div>
+      <div class="table-wrap"><table><thead><tr><th>عنوان</th><th>نوع</th><th>شماره میز</th><th>مسئول</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody id="sourceList"></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="view" id="view-settings">
+    <div class="panel">
+      <div class="panel-head"><div><h2>ساخت بنر پیشنهاد ویژه</h2><small class="muted">دکمه‌ی هدر و پاپ‌آپ پیشنهاد ویژه در منوی مشتری</small></div><div class="perm-wrap"><span class="perm-chip" data-perm-chip="banner"></span></div></div>
+      <div id="bannerLock"></div>
+      <div id="bannerWrap"><form id="bannerForm">
+<h3>بنر پیشنهاد ویژه</h3>
+<label class="check-row"><input type="checkbox" id="bannerOn"> دکمه و پاپ‌آپ پیشنهاد ویژه فعال باشد</label>
+<div class="form-grid">
+<div class="field"><label>عنوان دکمه</label><input id="bannerTitle" maxlength="30" placeholder="پیشنهاد ویژه"></div>
+<div class="field"><label>متن بالای پاپ‌آپ</label><input id="bannerText" maxlength="160"></div>
+<div class="field "><label>شروع</label><input id="bannerStart" type="datetime-local"></div>
+<div class="field "><label>پایان</label><input id="bannerEnd" type="datetime-local"></div>
+<div class="field "><label>هر روز از ساعت</label><input id="bannerFrom" type="time"></div>
+<div class="field "><label>تا ساعت</label><input id="bannerTo" type="time"></div>
+</div>
+<small class="muted">فیلد خالی یعنی بدون محدودیت. دکمه فقط وقتی دیده می‌شود که محصولی پیشنهاد فعال داشته باشد.</small>
+<div class="modal-actions"><button class="btn btn-primary" type="submit">ذخیره بنر</button></div>
+</form></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><div><h2>سایر تنظیمات منو</h2><small class="muted">اطلاعات عمومی و تنظیمات نمایشی منو</small></div><button class="btn btn-light" onclick="openSettingModal()"><svg class="i"><use href="#i-plus"/></svg> تنظیم جدید</button></div>
+<form id="settingsForm"><div id="settingsFields" class="form-grid"></div><div class="modal-actions"><button class="btn btn-primary" type="submit">ذخیره تنظیمات</button></div></form>
+    </div>
+  </section>
+
+  <section class="view" id="view-club"><div class="panel"><div class="panel-head"><div><h2>باشگاه مشتریان</h2><small class="muted">ثبت نام و شماره‌ی مشتری؛ هر ماژول جداگانه فعال می‌شود</small></div></div><div id="clubBox"></div></div></section>
+
+  <section class="view" id="view-module"><div class="panel" id="moduleBox"></div></section>
+
+  <div class="footer-note">پنل مدیریت منوی دیجیتال کافه</div>
+</main>
+</div>
+
+<!-- ====== MODALS ====== -->
+<div class="modal-backdrop" id="categoryModal"><div class="modal">
+  <div class="modal-head"><h3 id="categoryModalTitle">افزودن دسته‌بندی</h3><button class="close" onclick="closeModal('categoryModal')"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <form id="categoryForm">
+    <input type="hidden" id="catId">
+    <div class="form-grid">
+      <div class="field span-2"><label>عنوان دسته‌بندی *</label><input id="catTitle" required placeholder="مثلاً قهوه"></div>
+      <div class="field"><label>آیکون دسته‌بندی</label><div class="icon-field"><button type="button" class="icon-btn-big" onclick="pickIcon('catIcon')" title="انتخاب آیکون"><span id="catIcon_view">☕</span></button><input id="catIcon" placeholder="یا ایموجی دلخواه" maxlength="8"></div></div>
+      <div class="field"><label>ترتیب نمایش</label><input id="catOrder" type="number" value="1"></div>
+    </div>
+    <label class="check-row"><input type="checkbox" id="catActive" checked> دسته‌بندی فعال باشد و در منوی مشتری نمایش داده شود</label>
+    <div class="modal-actions"><button type="button" class="btn btn-light" onclick="closeModal('categoryModal')">انصراف</button><button class="btn btn-primary" type="submit">ذخیره دسته‌بندی</button></div>
+  </form>
+</div></div>
+
+<div class="modal-backdrop" id="productModal"><div class="modal">
+  <div class="modal-head"><h3 id="productModalTitle">افزودن محصول</h3><button class="close" onclick="closeModal('productModal')"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <form id="productForm">
+    <input type="hidden" id="prodCode"><input type="hidden" id="prodImageId">
+    <div class="form-grid">
+      <div class="field"><label>نام محصول *</label><input id="prodName" required placeholder="مثلاً لاته"></div>
+      <div class="field"><label>دسته‌بندی *</label><select id="prodCategory" required></select></div>
+      <div class="field"><label>قیمت (تومان) *</label><input id="prodPrice" inputmode="numeric" required placeholder="مثلاً 120,000" autocomplete="off"></div>
+      <div class="field"><label>آیکون (اختیاری)</label><div class="icon-field"><button type="button" class="icon-btn-big" onclick="pickIcon('prodIcon')" title="انتخاب آیکون"><span id="prodIcon_view">☕</span></button><input id="prodIcon" placeholder="یا ایموجی دلخواه" maxlength="8"></div></div>
+      <div class="field span-2"><label>توضیحات محصول</label><textarea id="prodDescription" placeholder="توضیح کوتاه..."></textarea></div>
+      <div class="field span-2"><label>تصویر محصول</label>
+        <div class="dropzone" id="dropzone">
+          <div class="upload-preview" id="imagePreview">☕</div>
+          <div class="dz-text"><strong>تصویر را بکشید و رها کنید، یا کلیک کنید</strong><small class="muted" id="imageInfo">JPG، PNG، WEBP — به‌صورت خودکار بهینه می‌شود</small>
+            <div class="dz-actions"><button type="button" class="btn btn-light btn-small" id="imgChoose">انتخاب تصویر</button><button type="button" class="btn btn-danger btn-small" id="imgRemove" style="display:none">حذف تصویر</button></div>
+          </div>
+          <input type="file" id="prodImage" accept="image/*" hidden>
+        </div>
+      </div>
+      <div class="field"><label>ترتیب نمایش</label><input id="prodOrder" type="number" value="1"></div>
+      <div class="field"><label>گروه‌های انتخاب</label><div id="prodGroups" class="chips"></div></div>
+    </div>
+    <label class="check-row"><input type="checkbox" id="prodAvailable" checked> محصول موجود و قابل سفارش است</label>
+    <label class="check-row"><input type="checkbox" id="prodActive" checked> محصول در منوی مشتری نمایش داده شود</label>
+    <label class="check-row"><input type="checkbox" id="prodFeatured"> نشان دائمی «ویژه»</label>
+<label class="check-row"><input type="checkbox" id="prodOffer"> پیشنهاد ویژه زمان‌دار (نمایش در بنر)</label>
+<div id="offerBox" class="form-grid" hidden>
+<div class="field "><label>شروع</label><input id="offerStart" type="datetime-local"></div>
+<div class="field "><label>پایان</label><input id="offerEnd" type="datetime-local"></div>
+<div class="field "><label>هر روز از ساعت</label><input id="offerFrom" type="time"></div>
+<div class="field "><label>تا ساعت</label><input id="offerTo" type="time"></div>
+<div class="field span-2"><label>متن پیشنهاد</label><textarea id="offerText" maxlength="160"></textarea></div>
+</div>
+    <div class="modal-actions"><button type="button" class="btn btn-light" onclick="closeModal('productModal')">انصراف</button><button class="btn btn-primary" type="submit" id="saveProductBtn">ذخیره محصول</button></div>
+  </form>
+</div></div>
+
+<div class="modal-backdrop" id="optionModal"><div class="modal">
+  <div class="modal-head"><h3 id="optionModalTitle">گروه انتخاب جدید</h3><button class="close" onclick="closeModal('optionModal')"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <form id="optionForm">
+    <input type="hidden" id="optionId">
+    <div class="form-grid">
+      <div class="field"><label>عنوان گروه *</label><input id="optionTitle" required placeholder="مثلاً نوع شیر"></div>
+      <div class="field"><label>نوع انتخاب</label><select id="optionType"><option value="single">تکی</option><option value="multiple">چندگانه</option></select></div>
+      <div class="field"><label>حداقل انتخاب</label><input id="optionMin" type="number" min="0" value="0"></div>
+      <div class="field"><label>حداکثر انتخاب</label><input id="optionMax" type="number" min="1" value="1"></div>
+      <div class="field"><label>ترتیب نمایش گروه</label><input id="optionOrder" type="number" value="1"></div>
+    </div>
+    <label class="check-row"><input type="checkbox" id="optionRequired"> اجباری است</label>
+    <label class="check-row"><input type="checkbox" id="optionActive" checked> گروه فعال باشد</label>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin:18px 0 8px"><strong>گزینه‌ها</strong><button type="button" class="btn btn-light btn-small" onclick="addOptionRow()"><svg class="i"><use href="#i-plus"/></svg> افزودن گزینه</button></div>
+    <div id="optionRows"></div>
+    <div class="modal-actions"><button type="button" class="btn btn-light" onclick="closeModal('optionModal')">انصراف</button><button class="btn btn-primary" type="submit">ذخیره گروه</button></div>
+  </form>
+</div></div>
+
+<div class="modal-backdrop" id="sourceModal"><div class="modal">
+  <div class="modal-head"><h3>محل سفارش</h3><button class="close" onclick="closeModal('sourceModal')"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <form id="sourceForm"><input type="hidden" id="sourceId">
+    <div class="form-grid">
+      <div class="field"><label>عنوان محل *</label><input id="sourceTitle" required placeholder="مثلاً میز ۱"></div>
+      <div class="field"><label>نوع محل</label><select id="sourceType"><option value="table">میز</option><option value="takeaway">بیرون‌بر</option><option value="hall">سالن</option><option value="other">سایر</option></select></div>
+      <div class="field"><label>شماره میز</label><input id="sourceTable"></div>
+      <div class="field"><label>نام مسئول</label><input id="sourceManager"></div>
+      <div class="field span-2"><label>توضیحات</label><textarea id="sourceDescription"></textarea></div>
+    </div>
+    <label class="check-row"><input type="checkbox" id="sourceActive" checked> فعال</label>
+    <div class="modal-actions"><button type="button" class="btn btn-light" onclick="closeModal('sourceModal')">انصراف</button><button class="btn btn-primary">ذخیره</button></div>
+  </form>
+</div></div>
+
+<div class="modal-backdrop" id="orderModal"><div class="modal">
+  <div class="modal-head"><h3>جزئیات سفارش</h3><button class="close" onclick="closeModal('orderModal')"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div id="orderDetails"></div>
+</div></div>
+
+<div class="modal-backdrop" id="iconModal"><div class="modal icon-modal">
+  <div class="modal-head"><h3>انتخاب آیکون</h3><button class="close" onclick="closeModal('iconModal')"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <input class="search" id="iconSearch" placeholder="جستجو: قهوه، کیک، پیتزا..." style="width:100%">
+  <div class="icon-tabs" id="iconTabs"></div><div class="icon-grid" id="iconGrid"></div>
+  <div class="modal-actions"><button type="button" class="btn btn-light" id="iconClear">بدون آیکون</button></div>
+</div></div>
+
+<div class="modal-backdrop" id="settingModal"><div class="modal">
+  <div class="modal-head"><h3>تنظیم جدید</h3><button class="close" onclick="closeModal('settingModal')"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <form id="settingForm"><div class="form-grid">
+    <div class="field"><label>کلید (انگلیسی) *</label><input id="setKey" required placeholder="cafe_name" dir="ltr"></div>
+    <div class="field"><label>نوع مقدار</label><select id="setType"><option value="text">متن</option><option value="textarea">متن بلند</option><option value="number">عدد</option><option value="boolean">روشن/خاموش</option><option value="color">رنگ</option></select></div>
+    <div class="field span-2"><label>عنوان نمایشی</label><input id="setDesc" placeholder="مثلاً نام کافه"></div>
+    <div class="field span-2"><label>مقدار</label><input id="setValue"></div>
+  </div><div class="modal-actions"><button type="button" class="btn btn-light" onclick="closeModal('settingModal')">انصراف</button><button class="btn btn-primary">ذخیره</button></div></form>
+</div></div>
+
+<div class="login" id="login"><form class="login-card" id="loginForm">
+  <div class="brand-mark">☕</div><h2>ورود به پنل</h2><p>رمز مدیر را وارد کن</p>
+  <div class="field"><label>رمز پنل</label><input type="password" id="loginPass" required autocomplete="current-password" dir="ltr"></div>
+  <label class="check-row"><input type="checkbox" id="loginRemember"> مرا به خاطر بسپار</label>
+  <div class="login-err" id="loginErr"></div>
+  <button class="btn btn-primary" style="width:100%">ورود</button>
+</form></div>
+
+<div class="demo-pop" id="demoPop" role="dialog" aria-modal="true" aria-label="نمایش دمو">
+  <div class="demo-bar"><strong id="demoTitle"></strong><a id="demoOpen" target="_blank" rel="noopener">باز کردن در تب جدید</a><button type="button" class="x" id="demoClose">✕ بستن</button></div>
+  <iframe id="demoFrame" title="دمو" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer"></iframe>
+  <div class="demo-hint">اگر دمو نمایش داده نشد، سایت مقصد نمایش داخل صفحه را مجاز نکرده است؛ از «باز کردن در تب جدید» استفاده کنید.</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================
+   SETTINGS
+===================================================== */
+const API_URL = 'https://script.google.com/macros/s/AKfycbwP4ix83lWwvF5K6fu4rphSVh99n7cJYQug9TblDgrC_tzODFGE8BJwuxQQ0yJBLKLQ/exec';
+
+const state = {
+  categories: [], products: [], options: [], orders: [], sources: [],
+  settings: {}, permissions: {}, modules: [], permRequests: [], currentModule: '', dashboard: null, currentView: 'dashboard'
+};
+
+const titles = {
+  dashboard:['داشبورد','نمای کلی وضعیت منوی کافه'],
+  categories:['دسته‌بندی‌ها','ساختار دسته‌بندی و گروه‌بندی منو'],
+  products:['محصولات و آیتم‌ها','مدیریت محتوای محصولات منو'],
+  options:['گروه‌ها و افزودنی‌ها','مدیریت گزینه‌های قابل انتخاب'],
+  orders:['سفارش‌ها','پیگیری و مدیریت سفارش‌ها'],
+  sources:['محل‌های سفارش','مدیریت میزها و محل ثبت سفارش'],
+  settings:['ساخت بنر','بنر پیشنهاد ویژه، زمان‌بندی و تنظیمات منو'],
+  club:['باشگاه مشتریان','ثبت مشخصات مشتری در منو و پنل سالن‌دار'],
+  module:['','']
+};
+
+/* =====================================================
+   UTILS
+===================================================== */
+const $ = id => document.getElementById(id);
+const I = n => `<svg class="i"><use href="#i-${n}"/></svg>`;
+const faToEn = v => String(v ?? '').replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+const norm = v => faToEn(v).toLowerCase().replace(/ي/g, 'ی').replace(/ك/g, 'ک').trim();
+const driveImg = (id, w = 600) => `https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w${w}`;
+const nf = v => Number(v || 0).toLocaleString('fa-IR');
+const money = v => Number(v || 0).toLocaleString('fa-IR') + ' تومان';
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const srcTitle = id => (state.sources.find(s => s.id === id) || {}).title || id || '—';
+
+function toast(msg, error = false) {
+  const el = $('toast');
+  el.textContent = msg;
+  el.style.background = error ? '#9e3434' : '#252b34';
+  el.classList.add('show');
+  clearTimeout(window.toastTimer);
+  window.toastTimer = setTimeout(() => el.classList.remove('show'), 3000);
+}
+function showError(err) { toast(err?.message || String(err) || 'خطای نامشخص', true); }
+function openModal(id) { $(id).classList.add('show'); }
+function closeModal(id) { $(id).classList.remove('show'); }
+
+/* =====================================================
+   CACHE
+===================================================== */
+const localCache = new Map();
+const CACHE_TTL = 8000;
+function cacheGet(key) {
+  const hit = localCache.get(key);
+  if (hit && Date.now() - hit.t < CACHE_TTL) return hit.v;
+  return null;
+}
+function cacheSet(key, v) { localCache.set(key, { v, t: Date.now() }); }
+function cacheClear(prefix) {
+  if (!prefix) { localCache.clear(); return; }
+  for (const k of localCache.keys()) if (k.startsWith(prefix)) localCache.delete(k);
+}
+
+/* =====================================================
+   AUTH
+===================================================== */
+const ADMIN_ACTIONS = ['getDashboard','getOrders','getOrder','getSources','getBootstrap','getPermissions'];
+const tokenStore = {
+  get: () => localStorage.getItem('cms_token') || sessionStorage.getItem('cms_token') || '',
+  set(t, remember) { this.clear(); (remember ? localStorage : sessionStorage).setItem('cms_token', t); },
+  clear() { localStorage.removeItem('cms_token'); sessionStorage.removeItem('cms_token'); }
+};
+function showLogin(msg) {
+  $('loginErr').textContent = msg || '';
+  $('login').classList.add('show');
+  setTimeout(() => $('loginPass').focus(), 60);
+}
+function setConn(ok) {
+  const p = $('connPill');
+  p.className = 'status-pill' + (ok ? '' : ' err');
+  p.textContent = ok ? '● متصل' : '● قطع ارتباط';
+}
+
+/* =====================================================
+   API
+===================================================== */
+async function request(url, opt = {}, { timeout = 25000, retries = 1 } = {}) {
+  const ctrl = new AbortController();
+  const tid = setTimeout(() => ctrl.abort(), timeout);
+  try {
+    for (let i = 0; i <= retries; i++) {
+      try {
+        const r = await fetch(url, { ...opt, signal: ctrl.signal });
+        clearTimeout(tid);
+        let j;
+        try { j = await r.json(); } catch (_) { throw new Error('پاسخ نامعتبر از سرور.'); }
+        if (!j.ok) {
+          if (/غیرمجاز/.test(j.error || '')) showLogin('رمز نادرست است.');
+          throw new Error(j.error || 'خطا');
+        }
+        return j.data;
+      } catch (e) {
+        if (i === retries) throw e;
+        await new Promise(r => setTimeout(r, 400));
+      }
+    }
+  } finally { clearTimeout(tid); }
+}
+
+async function apiGet(action, params = {}, force = false) {
+  const key = action + '|' + JSON.stringify(params);
+  if (!force) {
+    const c = cacheGet(key);
+    if (c) return c;
+  }
+  const u = new URL(API_URL);
+  u.searchParams.set('action', action);
+  Object.entries(params).forEach(([k, v]) => u.searchParams.set(k, v));
+  if (ADMIN_ACTIONS.includes(action)) u.searchParams.set('token', tokenStore.get());
+  const data = await request(u.toString(), { redirect: 'follow' });
+  cacheSet(key, data);
+  return data;
+}
+
+async function apiPost(action, data = {}) {
+  cacheClear();
+  return request(API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ action, token: tokenStore.get(), ...data }),
+    redirect: 'follow'
+  }, { timeout: 40000, retries: 0 }).catch(e => {
+    if (/مجوز/.test(e.message || '')) setTimeout(() => bootstrap(), 300);   // مجوزها در شیت عوض شده‌اند؛ همگام‌سازی
+    throw e;
+  });
+}
+
+/* =====================================================
+   BOOTSTRAP
+===================================================== */
+const SNAP = 'cms_snap';
+async function bootstrap(showToast = false) {
+  let hydrated = !!state._hydrated;
+  if (!hydrated && !showToast) {   // نمایش فوری از آخرین داده ذخیره‌شده، بعد تازه‌سازی در پس‌زمینه
+    try { const s = JSON.parse(localStorage.getItem(SNAP) || 'null'); if (s) { Object.assign(state, s); state._hydrated = hydrated = true; renderAll(); } } catch (_) {}
+  }
+  if (!hydrated) document.body.classList.add('loading');
+  try {
+    const data = await apiGet('getBootstrap', {}, true);
+    Object.assign(state, data);
+    state._hydrated = true;
+    try { localStorage.setItem(SNAP, JSON.stringify(data)); } catch (_) {}
+    renderAll();
+    setConn(true);
+    if (showToast) toast('اطلاعات بروزرسانی شد.');
+  } catch (e) {
+    setConn(false);
+    showError(e);
+  } finally {
+    document.body.classList.remove('loading');
+  }
+}
+
+function refreshDashboard() { renderDashboard(); }   // شمارنده‌ها از state محلی محاسبه می‌شوند
+let dashTimer;
+function refreshDashboardRemote() {
+  clearTimeout(dashTimer);
+  dashTimer = setTimeout(async () => { try { state.dashboard = await apiGet('getDashboard', {}, true); renderDashboard(); } catch (e) {} }, 800);
+}
+
+function renderAll() {
+  renderDashboard();
+  populateCategorySelects();
+  renderCategories();
+  renderProducts();
+  renderOptions();
+  renderSettings();
+  renderModules();
+  renderClub();
+  if (state.currentView === 'orders') renderOrders();
+  if (state.currentView === 'sources') renderSources();
+}
+
+/* =====================================================
+   PERMISSIONS
+===================================================== */
+const PERM_LABEL = { category: 'دسته‌بندی', product: 'محصول', optionGroup: 'گروه افزودنی', source: 'محل سفارش', banner: 'بنر' };
+const PERM_VERB = { banner: 'ساخت' };
+function permUsed(k) {
+  return ({ category: state.categories, product: state.products, optionGroup: state.options, source: state.sources, banner: state.products.filter(p => p.offer) }[k] || []).length;
+}
+function permStatus(k) {   // تعداد مصرف‌شده از state محلی حساب می‌شود تا بلافاصله بعد از هر افزودن/حذف به‌روز باشد
+  const p = (state.permissions || {})[k], used = permUsed(k), label = PERM_LABEL[k];
+  if (!p || p.mode === 'active') return { allowed: true, mode: 'active', used, limit: null, reason: '' };
+  if (p.mode === 'disabled') return { allowed: false, mode: 'disabled', used, limit: null, reason: `مجوز ${PERM_VERB[k] || 'افزودن'} ${label} برای شما غیرفعال است.` };
+  const full = used >= p.limit;
+  return { allowed: !full, mode: 'limited', used, limit: p.limit, reason: full ? `به سقف مجوز ${PERM_VERB[k] || 'افزودن'} ${label} (${nf(p.limit)} مورد) رسیده‌اید.` : '' };
+}
+function guardAdd(k) {
+  const s = permStatus(k);
+  if (!s.allowed) toast(s.reason, true);
+  return s.allowed;
+}
+function applyPermsUI() {
+  document.querySelectorAll('[data-perm]').forEach(b => {
+    const s = permStatus(b.dataset.perm);
+    b.classList.toggle('perm-locked', !s.allowed);
+    b.title = s.allowed ? '' : s.reason;
+  });
+  document.querySelectorAll('[data-perm-chip]').forEach(c => {
+    const s = permStatus(c.dataset.permChip);
+    c.classList.toggle('show', s.mode !== 'active');
+    c.classList.toggle('off', s.mode === 'disabled');
+    c.classList.toggle('full', s.mode === 'limited' && !s.allowed);
+    c.textContent = s.mode === 'disabled' ? `🔒 ${PERM_VERB[c.dataset.permChip] || 'افزودن'} غیرفعال است` : s.mode === 'limited' ? `${nf(s.used)} از ${nf(s.limit)} مجاز` : '';
+    c.title = s.mode === 'limited' ? `${nf(Math.max(0, s.limit - s.used))} مورد دیگر قابل افزودن است` : '';
+  });
+}
+
+/* =====================================================
+   ماژول‌ها (از شیت Permissions)
+===================================================== */
+function openDemo(url, title) {
+  if (!safeUrl(url)) return;
+  $('demoTitle').textContent = title || 'دمو';
+  $('demoOpen').href = url;
+  $('demoFrame').src = url;
+  $('demoPop').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+function closeDemo() {
+  $('demoPop').classList.remove('show');
+  $('demoFrame').src = 'about:blank';
+  document.body.style.overflow = '';
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-demo]');
+  if (b) openDemo(b.dataset.demo, b.dataset.demoTitle);
+});
+$('demoClose').onclick = closeDemo;
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('demoPop').classList.contains('show')) closeDemo(); });
+const BUILTIN_KEYS = ['category', 'product', 'optionGroup', 'source', 'banner', 'customerMenu', 'customerPanel'];
+const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '';
+const lastReq = id => [...state.permRequests].reverse().find(r => r.moduleId === id);
+function modChip(m) {
+  return m.mode === 'disabled' ? '<span class="perm-chip show off">🔒 غیرفعال</span>'
+    : m.mode === 'limited' ? `<span class="perm-chip show">${m.key ? nf(m.used) + ' از ' : 'حداکثر '}${nf(m.limit)} مجاز</span>`
+    : '<span class="perm-chip show" style="background:#e6f6ec;color:#1f8a4c;border-color:#bfe6cf">فعال و نامحدود</span>';
+}
+function lockedHTML(m) {   // توضیحات + دمو + درخواست فعال‌سازی
+  const demo = safeUrl(m.demoUrl), r = lastReq(m.id), pending = r && r.status === 'در انتظار';
+  return `<div class="lock-card">
+    <div class="mod-meta"><span class="big">${m.mode === 'disabled' ? '🔒' : '✅'}</span>${modChip(m)}</div>
+    <h3>${esc(m.title)}</h3>
+    <p>${esc(m.description || 'توضیحاتی برای این بخش ثبت نشده است.')}</p>
+    ${demo ? `<button class="btn btn-light" type="button" data-demo="${esc(demo)}" data-demo-title="${esc(m.title)}">مشاهده دمو</button>` : ''}
+    ${r ? `<div class="req-note">آخرین درخواست شما (${esc(r.date)}): <b>${esc(r.status)}</b></div>` : ''}
+    ${pending ? '' : `<textarea id="reqNote-${esc(m.id)}" maxlength="500" placeholder="توضیح یا نیاز شما (اختیاری)"></textarea>
+    <button class="btn btn-primary" type="button" onclick="sendRequest('${esc(m.id)}', this)">${m.mode === 'disabled' ? 'درخواست فعال‌سازی' : 'ثبت درخواست'}</button>`}
+  </div>`;
+}
+async function sendRequest(id, btn) {
+  btn.disabled = true;
+  try {
+    const req = await apiPost('saveModuleRequest', { moduleId: id, note: (document.getElementById('reqNote-' + id) || {}).value || '' });
+    state.permRequests.push(req);
+    toast('درخواست ثبت شد. پس از بررسی اطلاع داده می‌شود.');
+    renderModuleView(); renderBannerAccess(); renderClub();
+  } catch (e) { showError(e); btn.disabled = false; }
+}
+/* ---------- باشگاه مشتریان: دو ماژول مستقل (مجوز شیت + تیک فعال‌سازی) ---------- */
+const FEATS = {
+  customerMenu: { name: 'فعال‌سازی ثبت مشتری در منو', where: 'فیلدهای نام و شماره در فرم سفارش منوی مشتری. با خاموش بودن، این فیلدها کاملاً پنهان می‌شوند.' },
+  customerPanel: { name: 'فعال‌سازی ثبت مشتری در پنل سالن‌دار', where: 'دکمه‌ی «اطلاعات مشتری» روی سفارش‌ها در پنل سالن‌دار. با خاموش بودن، پنل پیام قفل نشان می‌دهد.' }
+};
+const featOn = k => ['بله', 'true', '1', 'yes', 'فعال'].includes(String((state.settings[FEATS[k].name] || {}).value ?? '').trim().toLowerCase());
+function renderClub() {
+  const box = $('clubBox'); if (!box) return;
+  box.innerHTML = Object.keys(FEATS).map(k => {
+    const m = (state.modules || []).find(x => x.key === k);
+    if (!m) return '';
+    if (m.mode === 'disabled') return `<div class="club-card">${lockedHTML(m)}</div>`;
+    const on = featOn(k);
+    return `<div class="club-card"><div class="mod-meta"><h3>${esc(m.title)}</h3>${modChip(m)}<span class="badge ${on ? 'green' : 'red'}">${on ? 'فعال' : 'غیرفعال'}</span></div>
+      <p>${esc(m.description)}</p>
+      <label class="check-row"><input type="checkbox" data-feat="${k}" ${on ? 'checked' : ''}> فعال‌سازی</label>
+      <small class="muted">${esc(FEATS[k].where)}</small>
+      ${m.demoUrl && safeUrl(m.demoUrl) ? `<button class="btn btn-light" type="button" data-demo="${esc(m.demoUrl)}" data-demo-title="${esc(m.title)}">مشاهده دمو</button>` : ''}</div>`;
+  }).join('') || '<div class="empty-note">ماژولی تعریف نشده است.</div>';
+}
+$('clubBox').onchange = async e => {
+  const cb = e.target.closest('[data-feat]'); if (!cb) return;
+  const k = cb.dataset.feat;
+  try {
+    await apiPost('setFeature', { key: k, enabled: cb.checked });
+    state.settings[FEATS[k].name] = Object.assign({}, state.settings[FEATS[k].name], { value: cb.checked ? 'بله' : 'خیر' });
+    toast(cb.checked ? 'ماژول فعال شد.' : 'ماژول غیرفعال شد.');
+    renderClub();
+  } catch (err) { cb.checked = !cb.checked; showError(err); }
+};
+
+function renderModules() {
+  const list = (state.modules || []).filter(m => !BUILTIN_KEYS.includes(m.key));
+  $('modLabel').hidden = !list.length;
+  $('modNav').innerHTML = list.map(m => `<button data-view="module" data-mod="${esc(m.id)}"><span class="ico"><svg class="i"><use href="#i-star"/></svg></span>${esc(m.title)}${m.mode === 'disabled' ? '<span class="mod-lock">🔒</span>' : ''}</button>`).join('');
+  $('modNav').querySelectorAll('button').forEach(b => b.addEventListener('click', () => { state.currentModule = b.dataset.mod; navigate('module'); }));
+  if (state.currentView === 'module') renderModuleView();
+  renderBannerAccess();
+}
+function renderModuleView() {
+  const m = state.modules.find(x => x.id === state.currentModule);
+  $('moduleBox').innerHTML = m ? lockedHTML(m) : '<div class="empty">این بخش دیگر در لیست مجوزها نیست.</div>';
+}
+function renderBannerAccess() {   // اگر مجوز ساخت بنر غیرفعال باشد، به‌جای فرم، توضیحات و دمو دیده می‌شود
+  const m = (state.modules || []).find(x => x.key === 'banner');
+  const off = !!m && m.mode === 'disabled';
+  $('bannerWrap').hidden = off;
+  $('bannerLock').innerHTML = off ? lockedHTML(m) : '';
+  const cb = $('prodOffer');
+  if (cb) cb.dataset.locked = permStatus('banner').allowed ? '' : '1';
+}
+
+/* =====================================================
+   NAVIGATION
+===================================================== */
+function navigate(view) {
+  state.currentView = view;
+  document.querySelectorAll('.view').forEach(x => x.classList.remove('active'));
+  $('view-' + view).classList.add('active');
+  document.querySelectorAll('.nav button').forEach(x => x.classList.toggle('active', x.dataset.view === view && (view !== 'module' || x.dataset.mod === state.currentModule)));
+  const mod = view === 'module' ? state.modules.find(m => m.id === state.currentModule) : null;
+  const t = mod ? [mod.title, mod.description ? mod.description.split('\n')[0].slice(0, 90) : 'ماژول خدمات'] : titles[view];
+  $('pageTitle').textContent = t[0];
+  $('pageSubtitle').textContent = t[1];
+  if (view === 'module') renderModuleView();
+  $('sidebar').classList.remove('open');
+
+  if (view === 'orders') loadOrders();
+  if (view === 'sources') renderSources();
+  if (view === 'dashboard') refreshDashboardRemote();
+}
+document.querySelectorAll('.nav button').forEach(b => b.addEventListener('click', () => navigate(b.dataset.view)));
+$('mobileMenu').onclick = () => $('sidebar').classList.toggle('open');
+
+/* =====================================================
+   DASHBOARD
+===================================================== */
+function renderDashboard() {
+  const d = state.dashboard || {};
+  $('statCategories').textContent = nf(state.categories.length);
+  $('statProducts').textContent = nf(state.products.length);
+  $('statAvailable').textContent = nf(state.products.filter(p => p.available && p.active).length);
+  $('statPending').textContent = nf(d.pendingOrderCount);
+  $('statToday').textContent = nf(d.todayOrderCount);
+  $('statRevenue').textContent = money(d.todayRevenue);
+
+  const sc = d.statusCounts || {}, tot = Object.values(sc).reduce((a, b) => a + b, 0) || 1;
+  $('statusBars').innerHTML = Object.keys(sc).length
+    ? Object.entries(sc).map(([k, v]) => `<div class="bar-row"><span>${esc(k)}</span><div class="bar"><i style="width:${(v / tot * 100).toFixed(1)}%"></i></div><b>${nf(v)}</b></div>`).join('')
+    : '<div class="empty">هنوز سفارشی ثبت نشده.</div>';
+
+  const rows = d.recentOrders || [];
+  $('recentOrders').innerHTML = rows.length
+    ? rows.slice(0, 8).map(o => `<tr><td>${esc(o.trackingCode || o.id)}</td><td>${esc(o.customer || '—')}</td><td>${esc(o.date || '—')}</td><td>${money(o.total)}</td><td>${statusBadge(o.status)}</td></tr>`).join('')
+    : `<tr><td colspan="5"><div class="empty">هنوز سفارشی ثبت نشده.</div></td></tr>`;
+}
+
+function statusBadge(s) {
+  const good = ['تکمیل‌شده','آماده تحویل'];
+  const bad = ['لغو شده'];
+  return `<span class="badge ${good.includes(s) ? 'green' : bad.includes(s) ? 'red' : 'orange'}">${esc(s || 'نامشخص')}</span>`;
+}
+
+/* =====================================================
+   CATEGORIES
+===================================================== */
+function populateCategorySelects() {
+  const opts = state.categories.map(c => `<option value="${esc(c.title)}">${esc(c.title)}</option>`).join('');
+  $('productCategory').innerHTML = '<option value="">همه دسته‌بندی‌ها</option>' + opts;
+  $('prodCategory').innerHTML = '<option value="">انتخاب دسته‌بندی</option>' + opts;
+}
+
+function renderCategories() {
+  const el = $('categoryList');
+  if (!state.categories.length) {
+    el.innerHTML = '<div class="empty"><b>🗂️</b>هنوز دسته‌بندی ثبت نشده.</div>';
+    return;
+  }
+  const list = [...state.categories].sort((a, b) => a.order - b.order);
+  el.innerHTML = list.map((c, i) => `<div class="category-card">
+    <div class="category-icon">${esc(c.icon || '☕')}</div>
+    <div><strong>${esc(c.title)}</strong><small>${nf(c.productCount)} محصول · ${c.active ? 'فعال' : 'غیرفعال'}</small></div>
+    <div class="actions">
+      <button class="icon-btn" title="بالا" ${i === 0 ? 'disabled' : ''} onclick="moveCategory('${esc(c.id)}',-1)">${I('up')}</button>
+      <button class="icon-btn" title="پایین" ${i === list.length - 1 ? 'disabled' : ''} onclick="moveCategory('${esc(c.id)}',1)">${I('down')}</button>
+      <button class="icon-btn" onclick="editCategory('${esc(c.id)}')">${I('edit')}</button>
+      <button class="icon-btn" onclick="deleteCategory('${esc(c.id)}')">${I('trash')}</button>
+    </div></div>`).join('');
+}
+
+function openCategoryModal(c = null) {
+  if (!c?.id && !guardAdd('category')) return;
+  $('categoryForm').reset();
+  $('catId').value = c?.id || '';
+  $('catTitle').value = c?.title || '';
+  $('catIcon').value = c?.icon || '';
+  $('catOrder').value = c?.order ?? (state.categories.length + 1);
+  $('catActive').checked = c ? !!c.active : true;
+  $('categoryModalTitle').textContent = c ? 'ویرایش دسته‌بندی' : 'افزودن دسته‌بندی';
+  setIconView('catIcon');
+  openModal('categoryModal');
+}
+function editCategory(id) {
+  const c = state.categories.find(x => x.id === id);
+  if (c) openCategoryModal(c);
+}
+async function moveCategory(id, dir) {
+  const list = [...state.categories].sort((a, b) => a.order - b.order);
+  const i = list.findIndex(c => c.id === id), j = i + dir;
+  if (i < 0 || j < 0 || j >= list.length) return;
+  [list[i], list[j]] = [list[j], list[i]];
+  list.forEach((c, idx) => c.order = idx + 1);
+  state.categories = list;
+  renderCategories();
+  try { await apiPost('reorderCategories', { ids: list.map(c => c.id) }); }
+  catch (e) { showError(e); bootstrap(); }
+}
+async function deleteCategory(id) {
+  if (!confirm('دسته حذف شود؟')) return;
+  try {
+    await apiPost('deleteCategory', { id });
+    state.categories = state.categories.filter(c => c.id !== id);
+    renderCategories();
+    populateCategorySelects();
+    refreshDashboard();
+    toast('دسته حذف شد.');
+  } catch (e) { showError(e); }
+}
+
+$('categoryForm').onsubmit = async e => {
+  e.preventDefault();
+  try {
+    const payload = {
+      id: $('catId').value,
+      title: $('catTitle').value.trim(),
+      icon: $('catIcon').value.trim(),
+      order: Number($('catOrder').value) || 0,
+      active: $('catActive').checked
+    };
+    const res = await apiPost('saveCategory', payload);
+    const idx = state.categories.findIndex(c => c.id === res.id);
+    if (idx >= 0) Object.assign(state.categories[idx], payload, { id: res.id });
+    else state.categories.push({ ...payload, id: res.id, productCount: 0 });
+    state.categories.sort((a, b) => a.order - b.order);
+    closeModal('categoryModal');
+    renderCategories();
+    populateCategorySelects();
+    toast('دسته ذخیره شد.');
+    refreshDashboard();
+  } catch (err) { showError(err); }
+};
+
+/* =====================================================
+   PRODUCTS
+===================================================== */
+let productLimit = 30;
+function renderProducts() {
+  const search = norm($('productSearch').value);
+  const cat = $('productCategory').value;
+  const f = $('productState').value;
+
+  let list = state.products.filter(p =>
+    (!cat || p.category === cat) &&
+    (!search || norm(p.name).includes(search) || norm(p.description).includes(search))
+  );
+  if (f === 'available') list = list.filter(p => p.available);
+  if (f === 'unavailable') list = list.filter(p => !p.available);
+  if (f === 'inactive') list = list.filter(p => !p.active);
+
+  const el = $('productList');
+  if (!list.length) {
+    el.innerHTML = '<div class="empty" style="grid-column:1/-1"><b>🔎</b>محصولی پیدا نشد.</div>';
+    return;
+  }
+  const total = list.length; list = list.slice(0, productLimit);
+  el.innerHTML = list.map(p => `<article class="product-card ${p.active ? '' : 'is-off'}">
+    <div class="product-image">
+      ${p.imageId ? `<img loading="lazy" decoding="async" src="${driveImg(p.imageId, 400)}" alt="${esc(p.name)}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'placeholder',textContent:'🖼️'}))">` : `<span class="placeholder">${esc(p.icon || '☕')}</span>`}
+      ${p.offer || p.featured ? `<span class="ribbon">${I('star')} ${p.offer ? 'پیشنهاد ویژه' : 'ویژه'}</span>` : ''}
+    </div>
+    <div class="product-info">
+      <div class="product-title"><strong>${esc(p.name)}</strong><span class="price">${money(p.price)}</span></div>
+      <small class="muted">${esc(p.icon || '')} ${esc(p.category)}</small>
+      <p>${esc(p.description || 'بدون توضیحات')}</p>
+      <div class="product-meta">
+        <label class="switch" title="موجود / ناموجود">
+          <input type="checkbox" ${p.available ? 'checked' : ''} onchange="setAvail('${esc(p.code)}',this.checked)">
+          <i></i>${p.available ? 'موجود' : 'ناموجود'}
+        </label>
+        <div class="actions">
+          <button class="icon-btn" onclick="editProduct('${esc(p.code)}')">${I('edit')}</button>
+          <button class="icon-btn" onclick="duplicateProduct('${esc(p.code)}')">${I('copy')}</button>
+          <button class="icon-btn ${p.active ? '' : 'off'}" onclick="toggleProduct('${esc(p.code)}',${!p.active})">${I('eye')}</button>
+          <button class="icon-btn" onclick="deleteProduct('${esc(p.code)}')">${I('trash')}</button>
+        </div>
+      </div>
+    </div></article>`).join('') + (total > list.length ? `<div style="grid-column:1/-1;text-align:center"><button class="btn btn-light" onclick="productLimit+=30;renderProducts()">نمایش بیشتر (${nf(total - list.length)})</button></div>` : '');
+}
+
+async function setAvail(code, available) {
+  const p = state.products.find(x => x.code === code);
+  if (p) { p.available = available; renderProducts(); }
+  try {
+    await apiPost('updateInventory', { code, available });
+    toast(available ? 'موجود شد.' : 'ناموجود شد.');
+  } catch (e) {
+    if (p) { p.available = !available; renderProducts(); }
+    showError(e);
+  }
+}
+
+async function toggleProduct(code, active) {
+  const p = state.products.find(x => x.code === code);
+  if (p) { p.active = active; renderProducts(); }
+  try {
+    await apiPost('toggleProduct', { code, active });
+    toast(active ? 'فعال شد.' : 'غیرفعال شد.');
+    refreshDashboard();
+  } catch (e) {
+    if (p) { p.active = !active; renderProducts(); }
+    showError(e);
+  }
+}
+
+async function deleteProduct(code) {
+  if (!confirm('محصول حذف شود؟')) return;
+  try {
+    await apiPost('deleteProduct', { code });
+    state.products = state.products.filter(p => p.code !== code);
+    renderProducts();
+    refreshDashboard();
+    toast('محصول حذف شد.');
+  } catch (e) { showError(e); }
+}
+
+function editProduct(code) {
+  const p = state.products.find(x => x.code === code);
+  if (p) openProductModal(p);
+}
+function duplicateProduct(code) {
+  const p = state.products.find(x => x.code === code);
+  if (p) openProductModal({ ...p, code: '', name: p.name + ' (کپی)' });
+}
+
+/* Image state */
+const imgState = { base64: '', remove: false, existing: '' };
+
+function setPreview(src) {
+  $('imagePreview').innerHTML = src
+    ? `<img src="${src}" alt="پیش‌نمایش">`
+    : esc($('prodIcon').value || '☕');
+  $('imgRemove').style.display = src ? '' : 'none';
+}
+
+function openProductModal(p = null) {
+  if (!p?.code && !guardAdd('product')) return;
+  if (!state.categories.length) { toast('ابتدا دسته‌بندی بساز.', true); return; }
+  $('productForm').reset();
+  $('prodCode').value = p?.code || '';
+  $('prodName').value = p?.name || '';
+  $('prodCategory').value = p?.category || state.categories[0].title;
+  $('prodPrice').value = p?.price ? Number(p.price).toLocaleString('en-US') : '';
+  $('prodIcon').value = p?.icon || '';
+  setIconView('prodIcon');
+  $('prodDescription').value = p?.description || '';
+  $('prodOrder').value = p?.order ?? (state.products.length + 1);
+  $('prodAvailable').checked = p ? !!p.available : true;
+  $('prodActive').checked = p ? !!p.active : true;
+  $('prodFeatured').checked = p ? !!p.featured : false;
+$('prodOffer').checked = !!p?.offer;
+$('prodOffer').dataset.was = p?.offer ? '1' : '';
+$('offerBox').hidden = !p?.offer;
+['Start', 'End'].forEach(k => $('offer' + k).value = toInput(p?.['offer' + k]));
+['From', 'To', 'Text'].forEach(k => $('offer' + k).value = p?.['offer' + k] || '');
+  $('productModalTitle').textContent = p && p.code ? 'ویرایش محصول' : 'افزودن محصول';
+  Object.assign(imgState, { base64: '', remove: false, existing: p?.imageId || '' });
+  $('imageInfo').textContent = 'JPG، PNG، WEBP — بهینه‌سازی خودکار';
+  setPreview(p?.imageId ? driveImg(p.imageId, 300) : '');
+  const sel = String(p?.optionGroups || '').split(',').map(x => x.trim()).filter(Boolean);
+  $('prodGroups').innerHTML = state.options.length
+    ? state.options.map(g => `<label class="chip"><input type="checkbox" value="${esc(g.id)}" ${sel.includes(g.id) ? 'checked' : ''}><span>${esc(g.title)}</span></label>`).join('')
+    : '<small class="muted">هنوز گروه انتخابی تعریف نشده.</small>';
+  openModal('productModal');
+}
+
+/* Image handlers */
+function imgFallback(file) {
+  return new Promise((res, rej) => {
+    const u = URL.createObjectURL(file), i = new Image();
+    i.onload = () => { URL.revokeObjectURL(u); res(i); };
+    i.onerror = () => { URL.revokeObjectURL(u); rej(new Error('فرمت پشتیبانی نمی‌شود.')); };
+    i.src = u;
+  });
+}
+const loadBitmap = f => window.createImageBitmap ? createImageBitmap(f).catch(() => imgFallback(f)) : imgFallback(f);
+
+async function handleImageFile(file) {
+  if (!file) return;
+  if (!/^image\//.test(file.type) && !/\.(jpe?g|png|webp|gif|heic|heif)$/i.test(file.name)) {
+    toast('فایل تصویر نیست.', true); return;
+  }
+  if (file.size > 20 * 1024 * 1024) { toast('حداکثر ۲۰MB.', true); return; }
+
+  const localURL = URL.createObjectURL(file);
+  $('imagePreview').innerHTML = `<img src="${localURL}" style="filter:blur(2px);opacity:.7">`;
+  $('imageInfo').textContent = 'در حال بهینه‌سازی...';
+
+  try {
+    const bmp = await loadBitmap(file);
+    const bw = bmp.naturalWidth || bmp.width, bh = bmp.naturalHeight || bmp.height;
+    const k = Math.min(1, 1000 / Math.max(bw, bh));
+    const w = Math.round(bw * k), h = Math.round(bh * k);
+    const cv = document.createElement('canvas');
+    cv.width = w; cv.height = h;
+    const cx = cv.getContext('2d');
+    cx.fillStyle = '#fff'; cx.fillRect(0, 0, w, h);
+    cx.drawImage(bmp, 0, 0, w, h);
+
+    let q = 0.85;
+    let blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', q));
+    while (blob && blob.size > 900 * 1024 && q > 0.5) {
+      q -= 0.1;
+      blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', q));
+    }
+    if (!blob) throw new Error('کامپرس ناموفق.');
+    const url = await new Promise((res, rej) => {
+      const r = new FileReader();
+      r.onload = () => res(r.result);
+      r.onerror = () => rej(new Error('خواندن ناموفق.'));
+      r.readAsDataURL(blob);
+    });
+    imgState.base64 = url.split(',')[1];
+    imgState.remove = false;
+    setPreview(url);
+    $('imageInfo').textContent = `${nf(w)}×${nf(h)} · ${nf(Math.round(blob.size / 1024))}KB (بهینه)`;
+  } catch (err) {
+    $('imagePreview').innerHTML = esc($('prodIcon').value || '☕');
+    $('imageInfo').textContent = 'خطا';
+    showError(err);
+  }
+  URL.revokeObjectURL(localURL);
+  $('prodImage').value = '';
+}
+
+$('prodImage').onchange = e => handleImageFile(e.target.files && e.target.files[0]);
+$('imgChoose').onclick = e => { e.stopPropagation(); $('prodImage').click(); };
+$('dropzone').onclick = () => $('prodImage').click();
+$('imgRemove').onclick = e => {
+  e.stopPropagation();
+  Object.assign(imgState, { base64: '', remove: true });
+  setPreview('');
+  $('imageInfo').textContent = 'تصویر هنگام ذخیره حذف می‌شود.';
+};
+['dragenter','dragover'].forEach(ev => $('dropzone').addEventListener(ev, e => { e.preventDefault(); $('dropzone').classList.add('drag'); }));
+['dragleave','drop'].forEach(ev => $('dropzone').addEventListener(ev, e => { e.preventDefault(); $('dropzone').classList.remove('drag'); }));
+$('dropzone').addEventListener('drop', e => handleImageFile(e.dataTransfer.files[0]));
+$('prodPrice').addEventListener('input', e => {
+  const v = faToEn(e.target.value).replace(/\D/g, '');
+  e.target.value = v ? Number(v).toLocaleString('en-US') : '';
+});
+
+$('productForm').onsubmit = async e => {
+  e.preventDefault();
+  const btn = $('saveProductBtn');
+  btn.disabled = true;
+  btn.textContent = imgState.base64 ? 'آپلود و ذخیره...' : 'ذخیره...';
+  try {
+    const priceTxt = faToEn($('prodPrice').value).replace(/\D/g, '');
+    if (!priceTxt) throw new Error('قیمت الزامی است.');
+    const ids = [...document.querySelectorAll('#prodGroups input:checked')].map(i => i.value);
+    const payload = {
+      code: $('prodCode').value,
+      category: $('prodCategory').value,
+      name: $('prodName').value.trim(),
+      price: Number(priceTxt),
+      icon: $('prodIcon').value.trim(),
+      description: $('prodDescription').value.trim(),
+      order: Number($('prodOrder').value) || 0,
+      available: $('prodAvailable').checked,
+      active: $('prodActive').checked,
+      featured: $('prodFeatured').checked,
+offer: $('prodOffer').checked,
+offerStart: $('offerStart').value,
+offerEnd: $('offerEnd').value,
+offerFrom: $('offerFrom').value,
+offerTo: $('offerTo').value,
+offerText: $('offerText').value.trim(),
+      imageId: imgState.remove ? '' : imgState.existing,
+      removeImage: imgState.remove,
+      groups: ids.map((id, i) => ({ id, order: i + 1, active: true })),
+      optionGroups: ids.join(',')
+    };
+    if (imgState.base64) {
+      payload.image = { base64: imgState.base64, mimeType: 'image/jpeg', fileName: 'product-' + Date.now() + '.jpg' };
+    }
+    if (payload.offer && !state.products.find(x => x.code === payload.code)?.offer && !guardAdd('banner')) throw new Error(permStatus('banner').reason);
+const bad = payload.offer && scheduleError(payload.offerStart, payload.offerEnd, payload.offerFrom, payload.offerTo);
+if (bad) throw new Error(bad);
+const saved = await apiPost('saveProductFull', payload);
+    const idx = state.products.findIndex(p => p.code === saved.code);
+    if (idx >= 0) state.products[idx] = saved;
+    else state.products.push(saved);
+    state.products.sort((a, b) => a.order - b.order);
+    closeModal('productModal');
+    renderProducts();
+    toast('محصول ذخیره شد.');
+    refreshDashboard();
+  } catch (err) { showError(err); }
+  finally { btn.disabled = false; btn.textContent = 'ذخیره محصول'; }
+};
+
+/* =====================================================
+   OPTIONS
+===================================================== */
+function renderOptions() {
+  const el = $('optionList');
+  if (!state.options.length) {
+    el.innerHTML = '<tr><td colspan="6"><div class="empty">هنوز گروهی ثبت نشده.</div></td></tr>';
+    return;
+  }
+  el.innerHTML = state.options.map(g => `<tr>
+    <td><strong>${esc(g.title)}</strong></td>
+    <td>${g.type === 'multiple' ? 'چندگانه' : 'تکی'}</td>
+    <td>${nf(g.options.length)}</td>
+    <td>${g.required ? 'بله' : 'خیر'}</td>
+    <td>${g.active ? '<span class="badge green">فعال</span>' : '<span class="badge red">غیرفعال</span>'}</td>
+    <td><div class="actions">
+      <button class="icon-btn" onclick="editOption('${esc(g.id)}')">${I('edit')}</button>
+      <button class="icon-btn" onclick="deleteOption('${esc(g.id)}')">${I('trash')}</button>
+    </div></td></tr>`).join('');
+}
+
+function openOptionModal(g = null) {
+  if (!g?.id && !guardAdd('optionGroup')) return;
+  $('optionForm').reset();
+  $('optionRows').innerHTML = '';
+  $('optionId').value = g?.id || '';
+  $('optionTitle').value = g?.title || '';
+  $('optionType').value = g?.type || 'single';
+  $('optionMin').value = g?.min ?? 0;
+  $('optionMax').value = g?.max ?? 1;
+  $('optionOrder').value = g?.order ?? (state.options.length + 1);
+  $('optionRequired').checked = !!g?.required;
+  $('optionActive').checked = g ? !!g.active : true;
+  $('optionModalTitle').textContent = g ? 'ویرایش گروه' : 'گروه جدید';
+  (g?.options?.length ? g.options : [{}]).forEach(addOptionRow);
+  openModal('optionModal');
+}
+function editOption(id) {
+  const g = state.options.find(x => x.id === id);
+  if (g) openOptionModal(g);
+}
+async function deleteOption(id) {
+  if (!confirm('گروه حذف شود؟')) return;
+  try {
+    await apiPost('deleteOptionGroup', { id });
+    state.options = state.options.filter(g => g.id !== id);
+    renderOptions();
+    toast('گروه حذف شد.');
+  } catch (e) { showError(e); }
+}
+function addOptionRow(d = {}) {
+  const row = document.createElement('div');
+  row.className = 'option-row';
+  row.dataset.id = d.id || '';
+  row.innerHTML = `<input class="opt-name" placeholder="عنوان" value="${esc(d.title || '')}">
+    <input class="opt-price" inputmode="numeric" placeholder="قیمت اضافه" value="${Number(d.price || 0) || ''}">
+    <label class="check-row" style="margin:0"><input type="checkbox" class="opt-def" ${d.default ? 'checked' : ''}>پیش‌فرض</label>
+    <button type="button" class="icon-btn" onclick="this.parentElement.remove()">${I('x')}</button>`;
+  $('optionRows').appendChild(row);
+}
+$('optionForm').onsubmit = async e => {
+  e.preventDefault();
+  const options = [...document.querySelectorAll('#optionRows .option-row')].map((r, i) => ({
+    id: r.dataset.id || '',
+    title: r.querySelector('.opt-name').value.trim(),
+    price: Number(faToEn(r.querySelector('.opt-price').value).replace(/\D/g, '')) || 0,
+    default: r.querySelector('.opt-def').checked,
+    order: i + 1
+  })).filter(o => o.title);
+  if (!options.length) { toast('حداقل یک گزینه اضافه کن.', true); return; }
+  const type = $('optionType').value;
+  const required = $('optionRequired').checked;
+  let min = Number($('optionMin').value) || 0;
+  let max = Number($('optionMax').value) || 1;
+  if (type === 'single') max = 1;
+  if (required && min < 1) min = 1;
+  if (max < min) max = min;
+  try {
+    const res = await apiPost('saveOptionGroup', {
+      id: $('optionId').value,
+      title: $('optionTitle').value.trim(),
+      type, min, max,
+      order: Number($('optionOrder').value) || 0,
+      required,
+      active: $('optionActive').checked,
+      options
+    });
+    const payload = { id: res.id, title: $('optionTitle').value.trim(), type, min, max, required, active: $('optionActive').checked, order: Number($('optionOrder').value) || 0, options };
+    const idx = state.options.findIndex(g => g.id === res.id);
+    if (idx >= 0) state.options[idx] = payload;
+    else state.options.push(payload);
+    state.options.sort((a, b) => a.order - b.order);
+    closeModal('optionModal');
+    renderOptions();
+    toast('گروه ذخیره شد.');
+  } catch (err) { showError(err); }
+};
+
+/* =====================================================
+   ORDERS
+===================================================== */
+async function loadOrders(force = false) {
+  try {
+    state.orders = await apiGet('getOrders', { status: $('orderFilter').value, limit: 300 }, force);
+    renderOrders();
+  } catch (e) { showError(e); }
+}
+
+function renderOrders() {
+  $('orderList').innerHTML = state.orders.length
+    ? state.orders.map(o => `<tr>
+        <td><strong>${esc(o.trackingCode || o.id)}</strong></td>
+        <td>${esc(o.customer || '—')}</td>
+        <td>${esc(srcTitle(o.sourceId))}${o.table ? ' / ' + esc(o.table) : ''}</td>
+        <td>${esc(o.date || '—')}</td>
+        <td>${money(o.total)}</td>
+        <td><select class="order-status" onchange="changeOrderStatus('${esc(o.id)}',this.value)">
+          ${['جدید','در انتظار','در حال آماده‌سازی','آماده تحویل','تکمیل‌شده','لغو شده'].map(s => `<option ${s === o.status ? 'selected' : ''}>${s}</option>`).join('')}
+        </select></td>
+        <td><button class="btn btn-light btn-small" onclick="viewOrder('${esc(o.id)}')">${I('eye')} جزئیات</button></td>
+      </tr>`).join('')
+    : '<tr><td colspan="7"><div class="empty"><b>🧾</b>سفارشی نیست.</div></td></tr>';
+}
+
+async function changeOrderStatus(id, status) {
+  try {
+    await apiPost('updateOrderStatus', { id, status });
+    const o = state.orders.find(x => x.id === id);
+    if (o) o.status = status;
+    toast('وضعیت تغییر کرد.');
+    refreshDashboardRemote();
+  } catch (e) { showError(e); }
+}
+
+async function viewOrder(id) {
+  try {
+    const o = await apiGet('getOrder', { id }, true);
+    $('orderDetails').innerHTML = `
+      <div class="grid" style="grid-template-columns:1fr 1fr;gap:12px;margin-bottom:15px">
+        <div><small class="muted">کد پیگیری</small><strong style="display:block">${esc(o.trackingCode || o.id)}</strong></div>
+        <div><small class="muted">مشتری</small><strong style="display:block">${esc(o.customer || '—')}</strong></div>
+        <div><small class="muted">تاریخ</small><strong style="display:block">${esc(o.date || '—')}</strong></div>
+        <div><small class="muted">تماس</small><strong style="display:block">${esc(o.phone || '—')}</strong></div>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>محصول</th><th>تعداد</th><th>قیمت واحد</th><th>مبلغ</th></tr></thead><tbody>
+        ${(o.lines || []).map(l => `<tr>
+          <td>${esc(l.productName)}<small class="muted" style="display:block">${esc(l.options)}</small></td>
+          <td>${l.quantity}</td>
+          <td>${money(l.unitPrice)}</td>
+          <td>${money(l.total)}</td>
+        </tr>`).join('')}
+      </tbody></table></div>
+      <div style="text-align:left;margin-top:15px;line-height:2">
+        <div>جمع: ${money(o.subtotal)}</div>
+        <div>تخفیف: ${money(o.discount)}</div>
+        <strong>نهایی: ${money(o.total)}</strong>
+      </div>`;
+    openModal('orderModal');
+  } catch (e) { showError(e); }
+}
+
+$('orderFilter').addEventListener('change', () => loadOrders(true));
+
+/* =====================================================
+   SOURCES
+===================================================== */
+function renderSources() {
+  const el = $('sourceList');
+  el.innerHTML = state.sources.length
+    ? state.sources.map(s => `<tr>
+        <td><strong>${esc(s.title)}</strong></td>
+        <td>${esc(s.type)}</td>
+        <td>${esc(s.table || '—')}</td>
+        <td>${esc(s.manager || '—')}</td>
+        <td>${s.active ? '<span class="badge green">فعال</span>' : '<span class="badge red">غیرفعال</span>'}</td>
+        <td><div class="actions">
+          <button class="icon-btn" onclick="editSource('${esc(s.id)}')">${I('edit')}</button>
+          <button class="icon-btn" onclick="deleteSource('${esc(s.id)}')">${I('trash')}</button>
+        </div></td></tr>`).join('')
+    : '<tr><td colspan="6"><div class="empty">محل سفارشی ثبت نشده.</div></td></tr>';
+}
+function openSourceModal(s = null) {
+  if (!s?.id && !guardAdd('source')) return;
+  $('sourceForm').reset();
+  $('sourceId').value = s?.id || '';
+  $('sourceTitle').value = s?.title || '';
+  $('sourceType').value = s?.type || 'table';
+  $('sourceTable').value = s?.table || '';
+  $('sourceManager').value = s?.manager || '';
+  $('sourceDescription').value = s?.description || '';
+  $('sourceActive').checked = s ? !!s.active : true;
+  openModal('sourceModal');
+}
+function editSource(id) {
+  const s = state.sources.find(x => x.id === id);
+  if (s) openSourceModal(s);
+}
+async function deleteSource(id) {
+  if (!confirm('محل حذف شود؟')) return;
+  try {
+    await apiPost('deleteSource', { id });
+    state.sources = state.sources.filter(s => s.id !== id);
+    renderSources();
+    toast('محل حذف شد.');
+  } catch (e) { showError(e); }
+}
+$('sourceForm').onsubmit = async e => {
+  e.preventDefault();
+  const payload = {
+    id: $('sourceId').value,
+    title: $('sourceTitle').value.trim(),
+    type: $('sourceType').value,
+    table: $('sourceTable').value.trim(),
+    manager: $('sourceManager').value.trim(),
+    description: $('sourceDescription').value.trim(),
+    active: $('sourceActive').checked
+  };
+  try {
+    const res = await apiPost('saveSource', payload);
+    payload.id = res.id;
+    const idx = state.sources.findIndex(s => s.id === res.id);
+    if (idx >= 0) state.sources[idx] = payload;
+    else state.sources.push(payload);
+    closeModal('sourceModal');
+    renderSources();
+    toast('محل ذخیره شد.');
+  } catch (err) { showError(err); }
+};
+
+/* =====================================================
+   SETTINGS
+===================================================== */
+function settingInput(key, v) {
+  const t = v.type || 'text';
+  const val = v.value ?? '';
+  const a = `data-setting-key="${esc(key)}"`;
+  if (t === 'boolean') return `<select ${a}><option value="true" ${String(val) === 'true' ? 'selected' : ''}>روشن</option><option value="false" ${String(val) !== 'true' ? 'selected' : ''}>خاموش</option></select>`;
+  if (t === 'textarea') return `<textarea ${a}>${esc(val)}</textarea>`;
+  if (t === 'color') return `<input type="color" ${a} value="${esc(val || '#e87936')}" style="height:42px;padding:3px">`;
+  return `<input ${a} ${t === 'number' ? 'type="number"' : ''} value="${esc(val)}">`;
+}
+function renderSettings() {
+  renderBanner();
+const entries = Object.entries(state.settings).filter(([k]) => !k.includes('بنر ویژه') && !k.startsWith('فعال‌سازی ثبت مشتری'));
+  $('settingsFields').innerHTML = entries.length
+    ? entries.sort((a, b) => (a[1].order || 0) - (b[1].order || 0)).map(([k, v]) =>
+        `<div class="field ${v.type === 'textarea' ? 'span-2' : ''}"><label>${esc(v.description || k)} <small class="muted">(${esc(k)})</small></label>${settingInput(k, v)}</div>`
+      ).join('')
+    : '<div class="empty span-2">هنوز تنظیماتی ثبت نشده.</div>';
+}
+/* ---------- بنر و پیشنهاد ویژه ---------- */
+const toInput = v => String(v || '').replace(' ', 'T').slice(0, 16);
+function scheduleError(start, end, from, to) {
+if (start && end && toInput(end) <= toInput(start)) return 'پایان باید بعد از شروع باشد.';
+if (!from !== !to) return 'ساعت شروع و پایان روزانه را با هم پر کنید.';
+return '';
+}
+const BANNER_FIELDS = [
+['bannerOn', 'فعال بودن بنر ویژه'], ['bannerTitle', 'عنوان بنر ویژه'], ['bannerText', 'متن بنر ویژه'],
+['bannerStart', 'شروع بنر ویژه'], ['bannerEnd', 'پایان بنر ویژه'],
+['bannerFrom', 'از ساعت بنر ویژه'], ['bannerTo', 'تا ساعت بنر ویژه']
+];
+function renderBanner() {
+BANNER_FIELDS.forEach(([id, key]) => {
+const v = String(state.settings[key]?.value ?? '');
+if (id === 'bannerOn') $(id).checked = !['خیر', 'false', '0', 'no', 'غیرفعال'].includes(v.trim().toLowerCase());
+else $(id).value = $(id).type === 'datetime-local' ? toInput(v) : v;
+});
+}
+$('prodOffer').onchange = e => {
+if (e.target.checked && !e.target.dataset.was && !guardAdd('banner')) { e.target.checked = false; return; }
+$('offerBox').hidden = !e.target.checked;
+};
+$('bannerForm').onsubmit = async e => {
+e.preventDefault();
+const bad = scheduleError($('bannerStart').value, $('bannerEnd').value, $('bannerFrom').value, $('bannerTo').value);
+if (bad) return toast(bad, true);
+const settings = {};
+BANNER_FIELDS.forEach(([id, key], i) => {
+const old = state.settings[key] || {};
+const value = id === 'bannerOn' ? ($(id).checked ? 'بله' : 'خیر') : $(id).value.trim().replace(/^(\d{4}-\d\d-\d\d)T/, '$1 ');
+settings[key] = { value, description: old.description || key, type: old.type || 'text', order: old.order || 100 + i };
+});
+try {
+await apiPost('saveSettings', { settings });
+Object.assign(state.settings, settings);
+toast('تنظیمات بنر ذخیره شد.');
+} catch (err) { showError(err); }
+};
+
+function openSettingModal() { $('settingForm').reset(); openModal('settingModal'); }
+
+$('settingsForm').onsubmit = async e => {
+  e.preventDefault();
+  const settings = {};
+  document.querySelectorAll('[data-setting-key]').forEach(el => {
+    const key = el.dataset.settingKey;
+    const old = state.settings[key] || {};
+    settings[key] = { value: el.value, description: old.description || '', type: old.type || 'text', order: old.order || 0 };
+  });
+  try {
+    await apiPost('saveSettings', { settings });
+    Object.assign(state.settings, settings);
+    toast('تنظیمات ذخیره شد.');
+  } catch (err) { showError(err); }
+};
+
+$('settingForm').onsubmit = async e => {
+  e.preventDefault();
+  const key = $('setKey').value.trim();
+  if (!/^[A-Za-z0-9_.-]+$/.test(key)) { toast('کلید فقط حروف/عدد/_', true); return; }
+  try {
+    await apiPost('saveSettings', { settings: { [key]: { value: $('setValue').value, description: $('setDesc').value.trim(), type: $('setType').value, order: Object.keys(state.settings).length + 1 } } });
+    closeModal('settingModal');
+    await bootstrap();
+    toast('تنظیم ذخیره شد.');
+  } catch (err) { showError(err); }
+};
+
+/* =====================================================
+   ICON PICKER
+===================================================== */
+const ICON_SETS = {
+  'نوشیدنی گرم':'☕ قهوه اسپرسو لاته کاپوچینو|🫖 چای قوری دمنوش|🍵 چای سبز ماچا|🥛 شیر|🍫 شکلات هات چاکلت|🧋 حبابی بوبا|🍯 عسل|🫗 نوشیدنی',
+  'نوشیدنی سرد':'🧊 یخ آیس|🥤 لیوان اسموتی|🍹 موهیتو کوکتل|🧃 آبمیوه|🍊 پرتقال|🍋 لیمو|🍓 توت‌فرنگی|🥭 انبه|🍍 آناناس|🍉 هندوانه|🥝 کیوی|🍇 انگور|🍌 موز|🍎 سیب|🍑 هلو|🍒 گیلاس|🫐 بلوبری|🥥 نارگیل|💧 آب',
+  'شیرینی':'🍰 کیک|🧁 کاپ‌کیک|🎂 تولد|🍩 دونات|🍪 کوکی|🥐 کروسان|🍮 پودینگ|🍦 بستنی|🍨 بستنی|🍧 یخ|🥧 پای|🧇 وافل|🥞 پنکیک|🍬 آبنبات|🍭 آبنبات|🍿 پاپ‌کورن',
+  'غذا':'🍕 پیتزا|🍔 همبرگر|🌭 هات‌داگ|🥪 ساندویچ|🌮 تاکو|🌯 رپ|🍟 سیب‌زمینی|🍝 پاستا|🍜 سوپ|🍲 خورشت|🥗 سالاد|🍗 مرغ|🥩 استیک|🍤 میگو|🍣 سوشی|🍚 برنج|🧆 فلافل|🍛 کاری|🥟 دامپلینگ',
+  'صبحانه':'🍳 تخم‌مرغ|🥓 بیکن|🥯 بیگل|🍞 نان|🥖 باگت|🧀 پنیر|🥑 آووکادو|🍅 گوجه|🥒 خیار|🥕 هویج|🌽 ذرت|🍄 قارچ|🫒 زیتون|🥔 سیب‌زمینی|🧈 کره|🥣 غلات|🥜 آجیل',
+  'متفرقه':'⭐ ویژه|🔥 داغ|🆕 جدید|❤️ محبوب|🎁 هدیه|🍽️ ظرف|🥄 قاشق|🛍️ بیرون‌بر|🌱 وگان|🌶️ تند|🏷️ تخفیف|👑 ویژه|☀️ تابستانی|❄️ زمستانی'
+};
+let iconTarget = '', iconGroup = 'همه';
+
+function setIconView(id) { $(id + '_view').textContent = $(id).value || '☕'; }
+function pickIcon(id) {
+  iconTarget = id;
+  iconGroup = 'همه';
+  $('iconSearch').value = '';
+  renderIconPicker();
+  openModal('iconModal');
+  setTimeout(() => $('iconSearch').focus(), 60);
+}
+function renderIconPicker() {
+  const q = norm($('iconSearch').value);
+  const groups = Object.keys(ICON_SETS);
+  $('iconTabs').innerHTML = ['همه', ...groups].map(g =>
+    `<button type="button" class="${g === iconGroup ? 'active' : ''}" onclick="iconGroup='${g}';renderIconPicker()">${g}</button>`
+  ).join('');
+  const items = [];
+  groups.forEach(g => {
+    if (iconGroup !== 'همه' && iconGroup !== g) return;
+    ICON_SETS[g].split('|').forEach(s => {
+      const i = s.indexOf(' ');
+      const em = s.slice(0, i), kw = s.slice(i + 1);
+      if (!q || norm(kw).includes(q) || em === q) items.push([em, kw]);
+    });
+  });
+  $('iconGrid').innerHTML = items.length
+    ? items.map(([em, kw]) => `<button type="button" title="${esc(kw)}" onclick="chooseIcon('${em}')">${em}</button>`).join('')
+    : '<div class="none">آیکون پیدا نشد.</div>';
+}
+function chooseIcon(em) {
+  $(iconTarget).value = em;
+  setIconView(iconTarget);
+  closeModal('iconModal');
+  if (iconTarget === 'prodIcon' && !$('imagePreview').querySelector('img')) setPreview('');
+}
+$('iconSearch').addEventListener('input', renderIconPicker);
+$('iconClear').onclick = () => chooseIcon('');
+['prodIcon','catIcon'].forEach(id => $(id).addEventListener('input', () => setIconView(id)));
+
+/* =====================================================
+   THEME / LOGIN / EVENTS
+===================================================== */
+function applyTheme(t) {
+  document.documentElement.dataset.theme = t;
+  localStorage.setItem('cms_theme', t);
+  $('themeBtn').innerHTML = I(t === 'dark' ? 'sun' : 'moon');
+}
+$('themeBtn').onclick = () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+
+$('loginForm').onsubmit = async e => {
+  e.preventDefault();
+  try {
+    tokenStore.set($('loginPass').value.trim(), $('loginRemember').checked);
+    await apiGet('getDashboard', {}, true);
+    $('login').classList.remove('show');
+    $('loginPass').value = '';
+    bootstrap();
+  } catch (err) { $('loginErr').textContent = err.message; }
+};
+$('logoutBtn').onclick = () => { tokenStore.clear(); cacheClear(); localStorage.removeItem(SNAP); showLogin(''); };
+
+document.querySelectorAll('.modal-backdrop').forEach(m => m.addEventListener('click', e => { if (e.target === m) m.classList.remove('show'); }));
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    const s = [...document.querySelectorAll('.modal-backdrop.show')];
+    if (s.length) s[s.length - 1].classList.remove('show');
+  }
+});
+
+let searchTimer;
+$('productSearch').addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(() => { productLimit = 30; renderProducts(); }, 150); });
+$('productCategory').addEventListener('change', () => { productLimit = 30; renderProducts(); });
+$('productState').addEventListener('change', () => { productLimit = 30; renderProducts(); });
+$('refreshBtn').onclick = () => bootstrap(true);
+
+/* =====================================================
+   AUTO POLL (orders only)
+===================================================== */
+setInterval(() => {
+  if (state.currentView === 'orders' && !document.hidden && tokenStore.get()) loadOrders(true);
+}, 45000);
+
+/* هر رندر لیست، دکمه‌ها و شمارنده‌ی مجوزها را هم به‌روز می‌کند */
+['renderCategories', 'renderProducts', 'renderOptions', 'renderSources'].forEach(n => {
+  const f = window[n];
+  window[n] = function () { const r = f.apply(this, arguments); applyPermsUI(); return r; };
+});
+
+/* =====================================================
+   INIT
+===================================================== */
+applyTheme(localStorage.getItem('cms_theme') || 'light');
+if (tokenStore.get()) bootstrap(); else showLogin('');
+</script>
+</body>
+</html>
