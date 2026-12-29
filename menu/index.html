@@ -262,6 +262,38 @@ body.so .sv{opacity:1;visibility:visible}
 <dialog id="dlg"></dialog>
 <iframe name="orderTransport" id="orderTransport" title="ارسال سفارش" hidden></iframe>
 
+<!-- پاپ‌آپ خوش‌آمدگویی: تصویر در images/charecter.png -->
+<style>
+#intro{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;border:0;border-radius:0;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px calc(env(safe-area-inset-bottom,0px) + 16px);background:rgba(23,35,42,.96);color:var(--ink);overflow:hidden}
+#intro[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+#intro img{flex:0 1 auto;min-height:0;max-width:min(100%,520px);max-height:100%;object-fit:contain;cursor:pointer}
+#intro .acts{display:flex;gap:10px;direction:rtl}
+#intro .acts button{padding:12px 24px;border-radius:99px;border:1px solid var(--ln);font-weight:700}
+#intro #introGo{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+#intro #introX{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);left:12px;width:40px;height:40px;border-radius:50%;background:#eee2;font-size:24px;line-height:1}
+</style>
+<dialog id="intro" aria-label="خوش آمدید">
+  <button id="introX" type="button" aria-label="بستن">×</button>
+  <img id="introImg" src="images/charecter.png" alt="تصویر خوش‌آمدگویی رستوران">
+  <div class="acts">
+    <button id="introGo" type="button" autofocus>ورود به منو</button>
+    <button id="introCats" type="button">دسته‌بندی‌ها</button>
+  </div>
+</dialog>
+<script>
+(function(){
+  var d=document.getElementById('intro'),im=document.getElementById('introImg');
+  if(!d.showModal)return;
+  d.showModal();
+  function close(){if(d.open)d.close()}
+  im.onerror=close; /* اگر تصویر پیدا نشد، مستقیم منو نمایش داده شود */
+  d.addEventListener('click',function(e){
+    if(e.target.id==='introCats'){close();document.getElementById('menuBtn').click();return}
+    close();
+  });
+})();
+</script>
+
 <script>
 /* فقط این آدرس را با URL وب‌اپ منتشرشده Apps Script جایگزین کنید. */
 const API_URL = 'https://script.google.com/macros/s/AKfycbw722yaHVJ7zMl0o3B3jCanJZEZ3VNL3WOTL66C41u3kdQ5dU2PMpf_o72E3wozKv5TPw/exec';
