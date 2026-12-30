@@ -2139,7 +2139,8 @@ function receiptSheet(o, s, copyNo, copies) {
 function receiptDocument(list, s, opts = {}) {
   const mm = String(s.paper) === '58' ? 58 : 80;
 
-  const w = mm === 58 ? 48 : 72;
+  // عرض نوشته‌ها؛ اگر هنوز لبه‌ای بریده شد، عدد 68 را کمتر کنید (مثلاً 64)
+  const w = mm === 58 ? 48 : 68;
 
   const amtW = mm === 58 ? 17 : 21;
 
@@ -2160,11 +2161,11 @@ function receiptDocument(list, s, opts = {}) {
 <title>فیش سفارش</title>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-@page{size:${mm}mm auto;margin:0}
+@page{margin:0}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:#fff}
 body{
-  width:${mm}mm;
+  width:100%;
   font-family:'Vazirmatn',Tahoma,'Segoe UI',sans-serif;
   color:#000;
   font-size:12px;
@@ -2179,18 +2180,20 @@ body.preview{
   padding:14px 0 4px;
 }
 .sheet{
-  width:${mm}mm;
+  width:100%;
   background:#fff;
   page-break-after:always;
   break-after:page;
 }
 .sheet:last-child{page-break-after:auto;break-after:auto}
 body.preview .sheet{
+  width:${mm}mm;
   margin:0 auto 14px;
   box-shadow:0 4px 18px rgba(0,0,0,.16);
 }
 .receipt{
   width:${w}mm;
+  max-width:100%;
   margin:0 auto;
   padding:4mm 0 10mm;
 }
